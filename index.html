@@ -7,6 +7,10 @@
   <meta name="description" content="Andy Herron-Newell builds and leads product and engineering teams using AI agents in regulated sectors. Open to permanent technology leadership, interim CTO and advisory roles."/>
 
   <meta name="theme-color" content="#04302C"/>
+  <link rel="canonical" href="https://herron-newell.me/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <meta property="og:type"        content="website"/>
   <meta property="og:url"         content="https://herron-newell.me/"/>
@@ -367,7 +371,7 @@
         <p class="service-lead">I step in as interim CTO when a business needs experienced technology leadership through a transition, a period of growth or preparation for exit. I work directly with the CEO and board, lead the engineering organisation, and carry accountability for technology strategy, AI delivery, and regulatory compliance — for as long as the mandate requires.</p>
         <details>
           <summary><span class="plus" aria-hidden="true">+</span>Full details<span class="sr-only">: Interim CTO</span></summary>
-          <p>This is not fractional in the diluted sense. When I take an interim mandate, it is the primary engagement. The business gets a CTO with full accountability, not a consultant who dips in once a week.</p>
+          <p>An interim mandate is my primary engagement. The business gets a CTO with full accountability, working directly with the CEO and board throughout.</p>
           <h4>What the mandate typically covers</h4>
           <ul>
             <li><strong>Agentic engineering transformation.</strong> Team structure, hiring, and ways of working built around AI agents: specification-driven delivery, automated verification, and human review before anything merges.</li>
@@ -478,7 +482,7 @@
         <div class="about-text">
           <p>As CTO of Wanda Health (July to December 2026), I built an in-house product and engineering team around a new way of delivering software. AI agents carried out much of the implementation. Engineers retained responsibility for architecture, verification and the decision to accept the work. On well-specified features, audited work showed a more than tenfold reduction in human effort.</p>
           <p>Earlier, I scaled the Q doctor telehealth platform 30 times during the pandemic without a platform failure, led AI work there that contributed to £4.5M in NHS contract wins, and led a technology organisation of more than 40 people at TRI.</p>
-          <p>I currently hold a retained role as a fractional, hands-on CTO at a UK-based stealth startup.</p>
+          <p>I currently hold a retained role as a fractional, hands-on CTO at a UK-based stealth startup. That role is part-time and leaves room for a full interim mandate.</p>
           <p>I am a registered expert with Third Bridge, covering eClinical technology, clinical trials software, and AI in regulated healthcare.</p>
         </div>
       </div>
@@ -718,6 +722,7 @@
       contactForm.hidden = true;
       formSuccess.hidden = false;
       formSuccess.focus();
+      document.dispatchEvent(new Event('enquiry-sent'));
     } catch {
       formError.hidden = false;
     }
@@ -725,5 +730,6 @@
     submitBtn.textContent = 'Send';
   });
 </script>
+<script src="stats.js"></script>
 </body>
 </html>

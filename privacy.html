@@ -6,6 +6,10 @@
   <title>Privacy notice | Andy Herron-Newell</title>
   <meta name="description" content="What happens to your details when you visit herron-newell.me or send me a message.">
   <meta name="theme-color" content="#04302C">
+  <link rel="canonical" href="https://herron-newell.me/privacy.html">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -31,6 +35,9 @@
     p { margin: 0 0 14px; }
     ul { margin: 0 0 14px; padding-left: 22px; }
     li { margin-bottom: 8px; }
+    button { min-height: 48px; padding: 12px 24px; border: 0; border-radius: 99px; background: #04302C; color: #E4F7EC; font: 700 17px/1.4 Figtree, system-ui, sans-serif; cursor: pointer; }
+    button:focus-visible { outline: 4px solid #04302C; outline-offset: 4px; }
+    [hidden] { display: none; }
     footer p { margin: 0; padding-block: 28px; }
   </style>
 </head>
@@ -54,8 +61,15 @@
   <ul>
     <li><strong>If you use the contact form:</strong> your name, email address, message and, if you give it, your organisation. The form service records when you sent it and may record technical details such as your browser. It uses a scrambled version of your IP address to block spam, and its security logs can hold the full address for up to 14 days.</li>
     <li><strong>If you email me:</strong> your email address and whatever you include.</li>
-    <li><strong>If you only visit:</strong> GitHub, which hosts this site, logs your IP address for security. I don’t use cookies, advertising or visitor tracking.</li>
+    <li><strong>If you only visit:</strong> GitHub, which hosts this site, logs your IP address for security. I also count visits anonymously, as described below. I don’t use cookies or advertising.</li>
   </ul>
+
+  <h2 id="statistics">Visitor statistics</h2>
+  <p>I use GoatCounter to see how many people visit, which pages, services and links they open, whether a form was sent, where they came from, and their browser, screen size, language and rough location. It never receives what you type in the form.</p>
+  <p>GoatCounter uses your IP address to work out your rough location and spot repeat visits, holds it in memory for up to 8 hours and doesn’t store it. It sets no cookies. I only use the totals, to improve the site, and my lawful basis is legitimate interests.</p>
+  <p><strong id="stats-status" role="status">Your visits are counted anonymously.</strong></p>
+  <p><button type="button" id="stats-toggle">Don’t count my visits</button></p>
+  <p>If you opt out, your browser remembers that choice on this device.</p>
 
   <h2>Why I use it</h2>
   <p>I use your details to reply to you and discuss your enquiry, including any work we might do together. My lawful basis is legitimate interests: you’ve contacted me and I need your details to respond. I won’t sell them or add you to a mailing list.</p>
@@ -65,11 +79,12 @@
     <li><strong>Formward</strong>, a Swedish company, receives the contact form, stores it in Sweden and emails it to me.</li>
     <li><strong>Google Workspace</strong> provides my email.</li>
     <li><strong>GitHub</strong> hosts this site.</li>
+    <li><strong>GoatCounter</strong>, run from Ireland, provides the visitor statistics and stores them in Finland and Germany.</li>
   </ul>
-  <p>Formward keeps form messages in the EU, which UK law treats as giving your data adequate protection. Google and GitHub may handle data in other countries, including the United States, and their data protection terms set out the safeguards for those transfers. Ask me if you’d like the details.</p>
+  <p>Formward and GoatCounter keep data in the EU, which UK law treats as giving your data adequate protection. Google and GitHub may handle data in other countries, including the United States, and their data protection terms set out the safeguards for those transfers. Ask me if you’d like the details.</p>
 
   <h2>How long I keep it</h2>
-  <p>Formward deletes contact form messages after 30 days, and its backups can take up to 30 more days to clear. I keep emails for up to 12 months after we were last in touch. If we work together, I’ll keep what I need for the work and for legal and tax records.</p>
+  <p>Formward deletes contact form messages after 30 days, and its backups can take up to 30 more days to clear. I keep emails for up to 12 months after we were last in touch. Visitor statistics are totals that don’t identify anyone, so I keep them for as long as they’re useful. If we work together, I’ll keep what I need for the work and for legal and tax records.</p>
 
   <h2>Your rights</h2>
   <p>You can ask me for a copy of your data, or ask me to correct it, delete it or limit how I use it. You can also object to me using it. Email me and I’ll reply within one month.</p>
@@ -83,5 +98,6 @@
 <footer>
   <p class="wrap"><a href="./">Back to herron-newell.me</a></p>
 </footer>
+<script src="stats.js"></script>
 </body>
 </html>
