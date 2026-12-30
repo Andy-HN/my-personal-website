@@ -32,11 +32,13 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Red+Hat+Display:wght@700..900&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 
   <style>
+    @font-face { font-family: 'Red Hat Display'; src: url(fonts/red-hat-display.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+    @font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+
     :root {
       --ink: #04302C;
       --mint: #E4F7EC;
@@ -168,6 +170,7 @@
     .avail-form input:focus, .avail-form textarea:focus { border-color: var(--ink); outline: 3px solid var(--ink); outline-offset: 2px; }
     .form-submit { padding: 16px 40px; border: 0; border-radius: 99px; background: var(--ink); color: var(--mint); font: 700 18px/1.55 Figtree, system-ui, sans-serif; cursor: pointer; }
     .form-submit:disabled { opacity: 0.7; cursor: default; }
+    .form-privacy { margin: 0 0 16px; }
     .form-error { margin: 16px 0 0; font-weight: 700; }
     .form-success { padding: 32px; border-radius: 28px; background: var(--ink); color: var(--mint); font-size: 18px; outline: none; }
     .form-success p { margin: 0; }
@@ -616,6 +619,7 @@
             <input type="text" id="organisation" name="organisation" autocomplete="organization">
             <label for="message">What you are working on</label>
             <textarea id="message" name="message" rows="4" required></textarea>
+            <p class="form-privacy">I’ll only use your details to reply and discuss your enquiry. See the <a href="privacy.html">privacy notice</a>.</p>
             <button type="submit" class="form-submit">Send</button>
             <p id="form-error" class="form-error" role="alert" hidden>Something went wrong — please email <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a> directly.</p>
           </form>
@@ -637,6 +641,7 @@
     <nav class="footer-links" aria-label="Footer links">
       <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
     <p>&copy; <span id="copyright-year">2026</span> Andy Herron&#8209;Newell</p>
     <button type="button" id="motion-toggle" class="motion-toggle">Pause animation</button>
