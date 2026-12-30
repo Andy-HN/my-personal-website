@@ -1055,10 +1055,18 @@
       <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a>
     </nav>
-    <p class="footer-copy">&copy; 2026 Andy Herron&#8209;Newell</p>
+    <p class="footer-copy">&copy; <span id="copyright-year">2026</span> Andy Herron&#8209;Newell</p>
   </footer>
 
   <script>
+    function updateCopyrightYear() {
+      const now = new Date();
+      document.getElementById('copyright-year').textContent = now.getFullYear();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      setTimeout(updateCopyrightYear, nextMidnight - now);
+    }
+    updateCopyrightYear();
+
     // Reset form state whenever any link to #availability is clicked
     document.querySelectorAll('a[href="#availability"]').forEach(link => {
       link.addEventListener('click', () => {
