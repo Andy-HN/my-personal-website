@@ -6,6 +6,8 @@
   <title>Andy Herron-Newell | CTO &amp; AI Advisory — Agentic AI Engineering, Regulated Healthcare</title>
   <meta name="description" content="Andy Herron-Newell builds and leads product and engineering teams using AI agents in regulated sectors. Open to permanent technology leadership, interim CTO and advisory roles."/>
 
+  <meta name="theme-color" content="#04302C"/>
+
   <meta property="og:type"        content="website"/>
   <meta property="og:url"         content="https://herron-newell.me/"/>
   <meta property="og:title"       content="Andy Herron-Newell | CTO, Agentic AI Engineering"/>
@@ -32,1164 +34,691 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Red+Hat+Display:wght@700..900&display=swap" rel="stylesheet">
 
   <style>
-    /* ===== CUSTOM PROPERTIES ===== */
     :root {
-      --bg-dark:     #0f172a;
-      --bg-light:    #f8fafc;
-      --bg-alt:      #f1f5f9;
-      --surface:     #ffffff;
-      --accent:      #6366f1;
-      --accent-glow: #818cf8;
-      --fg-primary:  #0f172a;
-      --fg-light:    #f1f5f9;
-      --fg-muted:    #64748b;
-      --border:      #e2e8f0;
-      --nav-height:  64px;
-      --radius-sm:   8px;
-      --radius-lg:   16px;
+      --ink: #04302C;
+      --mint: #E4F7EC;
+      --coral: #FF5A3C;
+      --marigold: #FFB100;
+      --pink: #FF93C9;
+      --sky: #3DB8FF;
+      --lilac: #B99BFF;
+      --gutter: clamp(20px, 5vw, 96px);
+      --ribbon-gutter: clamp(52px, 15vw, 260px); /* room beside the ribbons */
+      --gap: 3.75; /* distance between dots, in vw; also used by the script */
     }
 
-    /* ===== RESET ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: var(--nav-height);
-      font-size: 16px;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--fg-primary);
-      background: var(--bg-light);
-      line-height: 1.6;
+      margin: 0;
+      overflow-x: clip;
+      overflow-wrap: break-word;
+      background: var(--ink);
+      color: var(--mint);
+      font: 400 17px/1.55 Figtree, system-ui, sans-serif;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    h1, h2, h3, .metric-value {
+      font-family: 'Red Hat Display', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    a { color: inherit; }
+    a:hover { opacity: 0.75; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { padding-inline: var(--gutter); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip-link { position: absolute; left: 12px; top: -80px; z-index: 5; padding: 12px 20px; background: var(--marigold); color: var(--ink); font-weight: 700; }
+    .skip-link:focus { top: 12px; }
 
-    /* ===== STICKY NAV ===== */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: var(--nav-height);
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(99, 102, 241, 0.15);
-      transition: box-shadow 0.3s ease;
-    }
-    .nav-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 5%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .site-nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.35); }
-    .nav-brand {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--fg-light);
-      letter-spacing: -0.01em;
-    }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-    .nav-links a {
-      color: rgba(241,245,249,0.75);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-      position: relative;
-      padding-bottom: 2px;
-    }
-    .nav-links a::after {
+    /* Nav */
+    .site-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; font-weight: 600; }
+    .site-name { font-size: 18px; font-weight: 700; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+    .nav-links a { padding: 10px 0; }
+
+    /* Hero */
+    .hero h1 { margin: 0; padding-top: clamp(28px, 4vw, 64px); font-size: clamp(46px, 8.3vw, 160px); line-height: 1; }
+    .hero-subtitle { margin: 0 0 28px; max-width: 800px; font-size: clamp(21px, 2.1vw, 32px); line-height: 1.4; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn { display: inline-block; padding: 16px 28px; border-radius: 99px; font-size: 18px; font-weight: 700; text-decoration: none; }
+    .btn--solid { background: var(--marigold); color: var(--ink); }
+    .btn--outline { border: 3px solid var(--pink); color: var(--pink); }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 44px 28px; margin-top: 72px; }
+    .metric-value { display: block; font-size: clamp(60px, 7.4vw, 136px); line-height: 1; white-space: nowrap; }
+    .metric-label { display: block; margin-top: 10px; font-size: 18px; line-height: 1.4; }
+    .metric:nth-child(1) .metric-value { color: var(--coral); }
+    .metric:nth-child(2) .metric-value { color: var(--marigold); }
+    .metric:nth-child(3) .metric-value { color: var(--pink); }
+    .metric:nth-child(4) .metric-value { color: var(--sky); }
+
+    /* Sections beside the ribbons */
+    .band { position: relative; }
+    .band--dark { background: var(--ink); color: var(--mint); }
+    .band--light { background: var(--mint); color: var(--ink); }
+    .inner { position: relative; padding-block: 20px 56px; }
+    .inner--right { padding-inline: var(--gutter) var(--ribbon-gutter); }
+    .inner--left { padding-inline: clamp(56px, 15vw, 260px) var(--gutter); }
+    .band--intro .inner { padding-block: 8px 72px; }
+    .band--writing .inner { padding-bottom: 72px; }
+    h2 { margin: 0 0 28px; font-size: clamp(38px, 6.6vw, 124px); line-height: 1.04; }
+    .section-intro { margin: 0 0 40px; max-width: 740px; font-size: 21px; }
+    .problem-body p { margin: 0 0 18px; max-width: 900px; font-size: clamp(18px, 1.7vw, 24px); }
+
+    /* Services */
+    .service-card { margin-bottom: 20px; padding: clamp(28px, 4vw, 60px) clamp(22px, 4.5vw, 68px); border-radius: clamp(28px, 4vw, 64px); color: var(--ink); }
+    .service-card:nth-of-type(1) { background: var(--pink); }
+    .service-card:nth-of-type(2) { background: var(--coral); }
+    .service-card:nth-of-type(3) { background: var(--marigold); }
+    .service-card:nth-of-type(4) { background: var(--sky); }
+    .service-card:nth-of-type(5) { background: var(--lilac); }
+    .service-card > *, .service-card details > * { max-width: 760px; }
+    .service-card h3 { margin: 0 0 20px; max-width: none; font-size: clamp(31px, 5vw, 88px); line-height: 1.05; }
+    .service-card h4 { margin: 28px 0 8px; font-size: 19px; font-weight: 700; }
+    .service-card p { margin: 0 0 14px; }
+    .service-card ul { margin: 0 0 16px; padding-left: 20px; }
+    .service-card li { margin-bottom: 10px; }
+    .service-card .service-tag { margin-bottom: 10px; font-size: 16px; font-weight: 700; }
+    .service-card .service-lead { margin: 0; font-size: 19px; font-weight: 500; }
+    .service-card .service-pricing { margin-top: 24px; font-weight: 600; }
+    .service-cta { display: inline-block; padding: 12px 0; font-weight: 700; }
+    summary { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin: 10px 0 8px; font-size: 18px; font-weight: 700; list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    .plus { font-size: 36px; line-height: 1; transition: transform 0.25s; }
+    details[open] .plus { transform: rotate(45deg); }
+
+    /* About */
+    .about-layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px 56px; }
+    .about-photo { flex: 1 1 200px; width: calc(100% - 84px); max-width: 340px; height: auto; aspect-ratio: 1; margin: 42px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 14px var(--pink), 0 0 0 28px var(--marigold), 0 0 0 42px var(--coral); }
+    .about-text { flex: 2 1 400px; min-width: 0; font-size: 18px; }
+    .about-text p { margin: 0 0 18px; }
+    .credentials-label { margin: 40px 0 14px; font-family: inherit; font-size: 20px; font-weight: 700; letter-spacing: 0; }
+    .credentials { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .credentials li { padding: 10px 18px; border-radius: 99px; font-weight: 700; }
+    .credentials li:nth-child(5n+1) { background: var(--coral); }
+    .credentials li:nth-child(5n+2) { background: var(--marigold); }
+    .credentials li:nth-child(5n+3) { background: var(--pink); }
+    .credentials li:nth-child(5n+4) { background: var(--sky); }
+    .credentials li:nth-child(5n) { background: var(--lilac); }
+
+    /* Writing */
+    .band--writing .section-intro { margin-bottom: 20px; font-size: 20px; }
+    .article { display: block; padding: 26px 0; text-decoration: none; }
+    .article h3 { margin: 0; color: var(--c); font-size: clamp(29px, 4vw, 68px); line-height: 1.1; }
+    .article-blurb { display: block; margin-top: 12px; font-size: 18px; }
+    .article-link { display: block; margin-top: 6px; color: var(--c); font-weight: 700; }
+    .article:nth-of-type(1) { --c: var(--marigold); }
+    .article:nth-of-type(2) { --c: var(--pink); }
+    .article:nth-of-type(3) { --c: var(--sky); }
+    .writing-all { display: inline-block; padding: 12px 0; font-size: 18px; font-weight: 700; }
+
+    /* Availability */
+    .availability { padding-block: 28px 88px; background: var(--marigold); color: var(--ink); }
+    .avail-layout { display: flex; flex-wrap: wrap; gap: 48px 72px; }
+    .avail-layout > * { flex: 1 1 320px; min-width: 0; }
+    .avail-text { font-size: 18px; }
+    .avail-text p { margin: 0 0 16px; }
+    .contact-details { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 20px; font-weight: 700; }
+    .contact-details a { padding: 8px 0; }
+    .avail-form label { display: block; margin-bottom: 6px; font-weight: 700; }
+    .avail-form input, .avail-form textarea { display: block; width: 100%; margin-bottom: 16px; padding: 14px; border: 2px solid transparent; border-radius: 18px; background: #fff; color: var(--ink); font: inherit; }
+    .avail-form input:focus, .avail-form textarea:focus { border-color: var(--ink); outline: 3px solid var(--ink); outline-offset: 2px; }
+    .form-submit { padding: 16px 40px; border: 0; border-radius: 99px; background: var(--ink); color: var(--mint); font: 700 18px/1.55 Figtree, system-ui, sans-serif; cursor: pointer; }
+    .form-submit:disabled { opacity: 0.7; cursor: default; }
+    .form-error { margin: 16px 0 0; font-weight: 700; }
+    .form-success { padding: 32px; border-radius: 28px; background: var(--ink); color: var(--mint); font-size: 18px; outline: none; }
+    .form-success p { margin: 0; }
+    .form-success .form-success-heading { margin-bottom: 8px; font: 800 32px/1.1 'Red Hat Display', system-ui, sans-serif; }
+
+    /* Footer */
+    .site-footer { padding-block: 40px 48px; }
+    .site-footer p { margin: 6px 0; }
+    .site-footer .footer-name { margin: 0; font-size: 20px; font-weight: 700; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+    .footer-links a { padding: 10px 0; }
+    .motion-toggle { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+    /* Ribbons: five tubes, each carrying one continuous stream of dots.
+       --o is each segment's starting point in the stream; the script sets it. */
+    .weave, .turn, .heads { display: block; width: 100%; }
+    .weave { margin-top: 12px; }
+    .turn, .heads { margin-top: -1px; overflow: visible; }
+    .join--down { background: linear-gradient(var(--ink) 50%, var(--mint) 50%); }
+    .join--up { background: linear-gradient(var(--mint) 50%, var(--ink) 50%); }
+    .finish { overflow: clip; background: linear-gradient(var(--ink) 77.06%, var(--marigold) 77.06%); }
+    .run { position: absolute; inset: -2px 0; overflow: hidden; pointer-events: none; }
+    .run i { position: absolute; top: 0; bottom: 0; left: calc(var(--start) + var(--k) * 1.7%); width: 1.36vw; margin-left: -0.68vw; background: var(--c); }
+    .run--left { --start: 2%; }
+    .run--right { --start: 91.2%; }
+    .run i:nth-child(1) { --k: 0; --c: var(--lilac); }
+    .run i:nth-child(2) { --k: 1; --c: var(--sky); }
+    .run i:nth-child(3) { --k: 2; --c: var(--pink); }
+    .run i:nth-child(4) { --k: 3; --c: var(--marigold); }
+    .run i:nth-child(5) { --k: 4; --c: var(--coral); }
+    .run i::before {
       content: '';
       position: absolute;
-      bottom: -2px; left: 0; right: 0;
-      height: 2px;
-      background: var(--accent-glow);
-      border-radius: 1px;
-      transform: scaleX(0);
-      transition: transform 0.2s ease;
+      inset: calc(var(--gap) * -1vw) 0 0;
+      background: radial-gradient(circle 0.29vw at 50% 0.29vw, var(--ink) 88%, transparent 100%) 0 calc((-1 * var(--o, 0) - 0.29) * 1vw + 2px) / 100% calc(var(--gap) * 1vw) repeat-y;
+      animation: fall 1.5s linear infinite;
     }
-    .nav-links a:hover,
-    .nav-links a.active { color: var(--fg-light); text-decoration: none; }
-    .nav-links a.active::after { transform: scaleX(1); }
+    .dot {
+      --u: 1px; /* one vw in the drawing's own units */
+      fill: none;
+      stroke: var(--ink);
+      stroke-linecap: round;
+      stroke-width: calc(0.56 * var(--u));
+      stroke-dasharray: calc(0.001 * var(--u)) calc((var(--gap) - 0.001) * var(--u));
+      stroke-dashoffset: calc(var(--o, 0) * var(--u));
+      animation: flow 1.5s linear infinite;
+    }
+    .dot.big { --u: 12.8px; }
+    @keyframes fall { to { transform: translateY(calc(var(--gap) * 1vw)); } }
+    @keyframes flow {
+      from { stroke-dashoffset: calc(var(--o, 0) * var(--u)); }
+      to { stroke-dashoffset: calc((var(--o, 0) - var(--gap)) * var(--u)); }
+    }
+    .motion-paused .dot, .motion-paused .run i::before { animation-play-state: paused; }
 
-    /* ===== HAMBURGER ===== */
-    .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 6px;
+    @media (max-width: 700px) {
+      .nav-links { gap: 0 14px; font-size: 15px; }
     }
-    .nav-hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--fg-light);
-      border-radius: 2px;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ===== MOBILE NAV OVERLAY ===== */
-    .mobile-nav-menu {
-      display: none;
-      position: fixed;
-      top: var(--nav-height);
-      left: 0; right: 0;
-      background: rgba(15, 23, 42, 0.97);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 99;
-      border-bottom: 1px solid rgba(99,102,241,0.2);
-    }
-    .mobile-nav-menu.open { display: block; }
-    .mobile-nav-menu ul { list-style: none; }
-    .mobile-nav-menu a {
-      display: block;
-      padding: 1rem 5%;
-      color: rgba(241,245,249,0.85);
-      font-size: 1.05rem;
-      font-weight: 500;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .mobile-nav-menu a:hover {
-      color: #fff;
-      background: rgba(99,102,241,0.1);
-      text-decoration: none;
-    }
-
-    /* ===== HERO ===== */
-    .hero {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0f172a 100%);
-      position: relative;
-      overflow: hidden;
-      padding: 4rem 5% 10rem;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='%236366f1' fill-opacity='0.08'/%3E%3C/svg%3E");
-      pointer-events: none;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(99,102,241,0.12) 0%, transparent 70%);
-      animation: heroGlow 8s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes heroGlow {
-      from { transform: scale(1)   translate(-4%,-4%); opacity: 0.7; }
-      to   { transform: scale(1.2) translate( 4%, 4%); opacity: 1;   }
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 800px;
-    }
-    .hero h1 {
-      font-size: clamp(1.9rem, 4.5vw, 3.4rem);
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-    }
-    .hero-divider {
-      display: block;
-      width: 60px;
-      height: 4px;
-      background: var(--accent);
-      border-radius: 2px;
-      margin: 1.5rem auto;
-    }
-    .hero-subtitle {
-      font-size: clamp(1rem, 2.4vw, 1.15rem);
-      color: rgba(241,245,249,0.8);
-      font-weight: 300;
-      line-height: 1.7;
-    }
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.85rem 2rem;
-      background: var(--accent);
-      color: #ffffff;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.01em;
-      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .cta-btn:hover {
-      background: var(--accent-glow);
-      transform: scale(1.04);
-      box-shadow: 0 8px 24px rgba(99,102,241,0.4);
-      text-decoration: none;
-    }
-    .cta-btn.cta-secondary {
-      background: transparent;
-      border: 1.5px solid rgba(99,102,241,0.6);
-      color: rgba(241,245,249,0.9);
-    }
-    .cta-btn.cta-secondary:hover {
-      background: rgba(99,102,241,0.15);
-      border-color: var(--accent-glow);
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(99,102,241,0.2);
-      text-decoration: none;
-    }
-
-    /* ===== METRICS STRIP ===== */
-    .metrics-strip {
-      display: flex;
-      margin-top: 3rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-    .metric-card {
-      flex: 1;
-      text-align: center;
-      padding: 0 1.25rem;
-      border-right: 1px solid rgba(255,255,255,0.1);
-    }
-    .metric-card:last-child { border-right: none; }
-    .metric-value {
-      display: block;
-      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
-      font-weight: 900;
-      color: var(--accent-glow);
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-    .metric-label {
-      display: block;
-      font-size: 0.75rem;
-      color: rgba(241,245,249,0.6);
-      line-height: 1.4;
-    }
-
-    /* ===== SCROLL INDICATOR ===== */
-    .scroll-indicator {
-      position: absolute;
-      bottom: 5.5rem;
-      bottom: calc(5.5rem + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.35rem;
-      color: rgba(241,245,249,0.9);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-    .scroll-indicator svg {
-      width: 32px;
-      height: 32px;
-      stroke: #818cf8;
-      filter: drop-shadow(0 0 6px rgba(99,102,241,0.8));
-      animation: scrollBounce 1.8s ease-in-out infinite;
-    }
-    @keyframes scrollBounce {
-      0%,100% { transform: translateY(0);   opacity: 0.6; }
-      50%      { transform: translateY(6px); opacity: 1;   }
-    }
-
-    /* ===== PAGE SECTIONS ===== */
-    .page-section { padding: 5rem 0; }
-    .section-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 5%;
-    }
-    .section-title {
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-      font-weight: 700;
-      color: var(--fg-primary);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 1.5rem;
-    }
-
-    /* ===== PROBLEM ===== */
-    .problem-section { background: var(--bg-light); }
-    .problem-body p {
-      font-size: 1.05rem;
-      color: var(--fg-muted);
-      line-height: 1.8;
-      margin-bottom: 1.25rem;
-    }
-    .problem-body p:last-child { margin-bottom: 0; }
-
-    /* ===== SERVICES ===== */
-    .services-section { background: var(--bg-alt); }
-    .services-intro {
-      font-size: 1.05rem;
-      color: var(--fg-muted);
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-    }
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-      box-shadow: 0 2px 16px rgba(15,23,42,0.06);
-      margin-bottom: 1.75rem;
-    }
-    .service-card:last-child { margin-bottom: 0; }
-    .service-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(99,102,241,0.07);
-      border: 1px solid rgba(99,102,241,0.2);
-      border-radius: 9999px;
-      padding: 0.3rem 0.8rem;
-      margin-bottom: 1rem;
-    }
-    .service-card h3 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--fg-primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-      line-height: 1.25;
-    }
-    .service-body-p {
-      font-size: 0.975rem;
-      color: var(--fg-muted);
-      line-height: 1.75;
-      margin-bottom: 1rem;
-    }
-    .service-body-p:last-of-type { margin-bottom: 0; }
-    .service-subheading {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--fg-primary);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-top: 1.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .service-list {
-      list-style: none;
-      border-top: 1px solid var(--border);
-    }
-    .service-list li {
-      font-size: 0.95rem;
-      color: var(--fg-muted);
-      line-height: 1.65;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 0.6rem;
-    }
-    .service-list li::before {
-      content: '→';
-      color: var(--accent);
-      flex-shrink: 0;
-      font-weight: 600;
-      margin-top: 0.05em;
-    }
-    .service-pricing {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--fg-primary);
-      margin-top: 1.75rem;
-      margin-bottom: 1rem;
-    }
-    .service-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: color 0.2s ease;
-    }
-    .service-cta:hover { color: var(--accent-glow); text-decoration: none; }
-
-    /* ===== ABOUT ===== */
-    .about-section { background: var(--bg-light); }
-    .about-layout {
-      display: grid;
-      grid-template-columns: 1fr 260px;
-      gap: 3rem;
-      align-items: start;
-    }
-    .about-photo {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(15,23,42,0.12);
-      border: 1px solid var(--border);
-    }
-    .about-photo img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-    .about-text p {
-      font-size: 1.025rem;
-      color: var(--fg-muted);
-      line-height: 1.8;
-      margin-bottom: 1.25rem;
-    }
-    .credentials-block {
-      margin-top: 1.75rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-    }
-    .credentials-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-    .credentials-text {
-      font-size: 0.875rem;
-      color: var(--fg-muted);
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    /* ===== WRITING ===== */
-    .writing-section { background: var(--bg-alt); }
-    .writing-intro {
-      font-size: 1.025rem;
-      color: var(--fg-muted);
-      line-height: 1.7;
-      margin-bottom: 2.25rem;
-    }
-    .articles-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-    .article-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem 2rem;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
-      color: inherit;
-    }
-    .article-card:hover {
-      box-shadow: 0 8px 24px rgba(99,102,241,0.1);
-      border-color: rgba(99,102,241,0.3);
-      text-decoration: none;
-    }
-    .article-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--fg-primary);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.3rem;
-      line-height: 1.3;
-    }
-    .article-blurb {
-      font-size: 0.875rem;
-      color: var(--fg-muted);
-      line-height: 1.55;
-    }
-    .article-link-label {
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .writing-all-link {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .writing-all-link:hover { color: var(--accent-glow); }
-
-    /* ===== AVAILABILITY ===== */
-    .availability-section { background: var(--bg-light); }
-    .availability-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .avail-text p {
-      font-size: 1.025rem;
-      color: var(--fg-muted);
-      line-height: 1.8;
-      margin-bottom: 1.25rem;
-    }
-    .avail-text p:last-of-type { margin-bottom: 0; }
-    .contact-details {
-      margin-top: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-    .contact-details a {
-      font-size: 0.975rem;
-      color: var(--accent);
-      font-weight: 500;
-    }
-    .contact-details a:hover { color: var(--accent-glow); text-decoration: none; }
-    .contact-location {
-      font-size: 0.875rem;
-      color: var(--fg-muted);
-      margin-top: 0.75rem;
-    }
-    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
-    .form-group label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--fg-primary);
-    }
-    .form-group input,
-    .form-group textarea {
-      padding: 0.75rem 1rem;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--fg-primary);
-      background: var(--surface);
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      resize: vertical;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
-    }
-    .form-group textarea { min-height: 130px; }
-    .form-submit {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.85rem 2rem;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 9999px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-      align-self: flex-start;
-    }
-    .form-submit:hover {
-      background: var(--accent-glow);
-      transform: scale(1.03);
-    }
-    .form-submit:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-    .form-success {
-      padding: 2.5rem;
-      margin-top: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-    }
-    .form-success-heading {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--fg-primary);
-      margin-bottom: 0.5rem;
-    }
-    .form-success-body {
-      font-size: 0.975rem;
-      color: var(--fg-muted);
-      line-height: 1.7;
-    }
-
-    /* ===== FOOTER ===== */
-    .site-footer {
-      background: var(--bg-dark);
-      color: rgba(241,245,249,0.5);
-      padding: 2.5rem 5%;
-      text-align: center;
-    }
-    .footer-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--fg-light);
-      margin-bottom: 0.3rem;
-    }
-    .footer-tagline {
-      font-size: 0.85rem;
-      color: rgba(241,245,249,0.45);
-      margin-bottom: 1.25rem;
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.25rem;
-    }
-    .footer-links a {
-      color: var(--accent-glow);
-      font-weight: 500;
-      font-size: 0.9rem;
-    }
-    .footer-links a:hover { color: #fff; text-decoration: none; }
-    .footer-copy { font-size: 0.8rem; opacity: 0.5; }
-
-    /* ===== ANIMATIONS ===== */
-    .hero-inner > * {
-      animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
-    }
-    .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
-    .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
-    .hero-inner > *:nth-child(3) { animation-delay: 0.28s; }
-    .hero-inner > *:nth-child(4) { animation-delay: 0.38s; }
-    .hero-inner > *:nth-child(5) { animation-delay: 0.46s; }
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1),
-                  transform 0.65s cubic-bezier(0.16,1,0.3,1);
-    }
-    .reveal.visible      { opacity: 1; transform: none; }
-    .reveal-delay-1      { transition-delay: 0.1s; }
-    .reveal-delay-2      { transition-delay: 0.2s; }
-    .reveal-delay-3      { transition-delay: 0.3s; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ===== REDUCED MOTION ===== */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-inner > *, .reveal {
-        animation: none !important;
-        transition: none !important;
-        opacity: 1;
-        transform: none;
-      }
-      .hero::after, .scroll-indicator svg { animation: none; }
-      .cta-btn, .form-submit, .article-card { transition: none; }
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 900px) {
-      .about-layout { grid-template-columns: 1fr 220px; gap: 2rem; }
-      .availability-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-    }
-    @media (max-width: 700px) {
-      .about-layout { grid-template-columns: 1fr; gap: 2rem; }
-      .about-photo { order: -1; max-width: 240px; margin: 0 auto; }
-      .article-card { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-    }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .nav-hamburger { display: flex; }
-      .metrics-strip {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0;
-      }
-      .metric-card {
-        border-right: none;
-        padding: 0 1rem 1.5rem;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-      }
-      .metric-card:nth-child(odd)       { border-right: 1px solid rgba(255,255,255,0.1); }
-      .metric-card:nth-last-child(-n+2) { border-bottom: none; padding-bottom: 0; }
-      .service-card { padding: 1.75rem; }
-      .hero { padding: 3rem 5% 10rem; }
-      .hero-ctas { gap: 0.75rem; }
-      .cta-btn { padding: 0.75rem 1.5rem; font-size: 0.9rem; }
-    }
-    @media (min-width: 641px) {
-      .nav-hamburger { display: none; }
-      .mobile-nav-menu { display: none !important; }
-    }
-    @media (max-height: 700px) {
-      .hero { padding-top: 2rem; padding-bottom: 8rem; }
-      .scroll-indicator { bottom: calc(2rem + env(safe-area-inset-bottom)); }
-    }
-    @media (max-height: 550px) {
-      .scroll-indicator { display: none; }
-      .hero { padding-bottom: 3rem; }
+      .dot, .run i::before { animation: none; }
+      .plus { transition: none; }
+      .motion-toggle { display: none; }
     }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- STICKY NAV -->
-  <nav class="site-nav" role="navigation" aria-label="Main navigation">
-    <div class="nav-inner">
-      <span class="nav-brand">Andy Herron&#8209;Newell</span>
-      <ul class="nav-links">
-        <li><a href="#services">Ways to work together</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#availability">Contact</a></li>
-      </ul>
-      <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+<!-- NAV -->
+<header class="site-header">
+  <nav class="site-nav wrap" aria-label="Main">
+    <span class="site-name">Andy Herron&#8209;Newell</span>
+    <span class="nav-links">
+        <a href="#services">Ways to work together</a>
+        <a href="#about">About</a>
+        <a href="#writing">Writing</a>
+        <a href="#availability">Contact</a>
+    </span>
   </nav>
+</header>
 
-  <!-- MOBILE NAV OVERLAY -->
-  <div class="mobile-nav-menu" aria-label="Mobile navigation">
-    <ul>
-      <li><a href="#services">Ways to work together</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#writing">Writing</a></li>
-      <li><a href="#availability">Contact</a></li>
-    </ul>
-  </div>
-
+<main id="main">
   <!-- HERO -->
-  <header class="hero" id="hero">
-    <div class="hero-inner">
-      <h1>AI agents can write the software. Regulated industries still have to prove it works.</h1>
-      <span class="hero-divider" aria-hidden="true"></span>
-      <p class="hero-subtitle">I build and lead product and engineering teams that use AI agents to deliver software. I help teams make that transition in practice, from how product managers specify a feature to how engineers direct the agents, verify the implementation and decide what ships. I bring 25 years of experience across clinical trials, telehealth, digital health and medical device software.</p>
-      <div class="hero-ctas">
-        <a class="cta-btn" href="#services">Ways to work together</a>
-        <a class="cta-btn cta-secondary" href="#availability">Get in touch</a>
-      </div>
-      <div class="metrics-strip" aria-label="Key metrics">
-        <div class="metric-card">
-          <span class="metric-value">30x</span>
-          <span class="metric-label">Pandemic scale achieved without platform failure</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-value">8M+</span>
-          <span class="metric-label">Patients served across NHS digital platforms</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-value">&#163;4.5M+</span>
-          <span class="metric-label">NHS contract value enabled by ML decisions</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-value">10x+</span>
-          <span class="metric-label">Less human effort on well-specified features, using AI agents</span>
-        </div>
-      </div>
-    </div>
-    <div class="scroll-indicator" aria-hidden="true">
-      <span>Scroll</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
+  <div class="hero">
+    <h1 class="wrap">AI agents can write the software. Regulated industries still have to prove it works.</h1>
+    <!-- Loose strands pass one checkpoint and leave in order -->
+    <div aria-hidden="true">
+    <svg class="weave" viewBox="0 0 1280 420">
+      <path d="M-20 90C180 -40 300 330 520 150S820 20 900 210" fill="none" stroke="#FF5A3C" stroke-width="17"/>
+      <path d="M-20 90C180 -40 300 330 520 150S820 20 900 210" class="dot big" data-lane="0" data-u="12.8" data-pre="0" data-post="0"/>
+      <path d="M-20 250C160 340 260 20 470 90S760 330 900 230" fill="none" stroke="#FFB100" stroke-width="17"/>
+      <path d="M-20 250C160 340 260 20 470 90S760 330 900 230" class="dot big" data-lane="1" data-u="12.8" data-pre="0" data-post="0"/>
+      <path d="M-20 170C120 60 330 60 430 260S760 60 900 250" fill="none" stroke="#FF93C9" stroke-width="17"/>
+      <path d="M-20 170C120 60 330 60 430 260S760 60 900 250" class="dot big" data-lane="2" data-u="12.8" data-pre="0" data-post="0"/>
+      <path d="M-20 330C220 380 330 120 560 290S800 300 900 270" fill="none" stroke="#3DB8FF" stroke-width="17"/>
+      <path d="M-20 330C220 380 330 120 560 290S800 300 900 270" class="dot big" data-lane="3" data-u="12.8" data-pre="0" data-post="0"/>
+      <path d="M-20 20C200 160 260 390 500 330S780 220 900 290" fill="none" stroke="#B99BFF" stroke-width="17"/>
+      <path d="M-20 20C200 160 260 390 500 330S780 220 900 290" class="dot big" data-lane="4" data-u="12.8" data-pre="0" data-post="0"/>
+      <path d="M900 210H1144.4Q1254.4 210 1254.4 320V440" fill="none" stroke="#FF5A3C" stroke-width="17"/>
+      <path d="M900 210H1144.4Q1254.4 210 1254.4 320V440" class="dot big" data-lane="0" data-u="12.8" data-pre="0" data-post="20"/>
+      <path d="M900 230H1122.64Q1232.64 230 1232.64 340V440" fill="none" stroke="#FFB100" stroke-width="17"/>
+      <path d="M900 230H1122.64Q1232.64 230 1232.64 340V440" class="dot big" data-lane="1" data-u="12.8" data-pre="0" data-post="20"/>
+      <path d="M900 250H1100.8799999999999Q1210.8799999999999 250 1210.8799999999999 360V440" fill="none" stroke="#FF93C9" stroke-width="17"/>
+      <path d="M900 250H1100.8799999999999Q1210.8799999999999 250 1210.8799999999999 360V440" class="dot big" data-lane="2" data-u="12.8" data-pre="0" data-post="20"/>
+      <path d="M900 270H1079.1200000000001Q1189.1200000000001 270 1189.1200000000001 380V440" fill="none" stroke="#3DB8FF" stroke-width="17"/>
+      <path d="M900 270H1079.1200000000001Q1189.1200000000001 270 1189.1200000000001 380V440" class="dot big" data-lane="3" data-u="12.8" data-pre="0" data-post="20"/>
+      <path d="M900 290H1057.3600000000001Q1167.3600000000001 290 1167.3600000000001 400V440" fill="none" stroke="#B99BFF" stroke-width="17"/>
+      <path d="M900 290H1057.3600000000001Q1167.3600000000001 290 1167.3600000000001 400V440" class="dot big" data-lane="4" data-u="12.8" data-pre="0" data-post="20"/>
+      <rect x="884" y="176" width="40" height="148" rx="20" fill="#E4F7EC"/>
+      <path d="M893 250l8 9 14-18" fill="none" stroke="#04302C" stroke-width="5"/>
       </svg>
     </div>
-  </header>
+  </div>
+  <section class="band band--dark band--intro" aria-label="Introduction">
+    <div class="run run--right" aria-hidden="true"><i data-lane="4"></i><i data-lane="3"></i><i data-lane="2"></i><i data-lane="1"></i><i data-lane="0"></i></div>
+    <div class="inner inner--right">
+      <p class="hero-subtitle">I build and lead product and engineering teams that use AI agents to deliver software. I help teams make that transition in practice, from how product managers specify a feature to how engineers direct the agents, verify the implementation and decide what ships. I bring 25 years of experience across clinical trials, telehealth, digital health and medical device software.</p>
+      <div class="hero-ctas">
+        <a class="btn btn--solid" href="#services">Ways to work together</a>
+        <a class="btn btn--outline" href="#availability">Get in touch</a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-value">30x</span><span class="metric-label">Pandemic scale achieved without platform failure</span></div>
+        <div class="metric"><span class="metric-value">8M+</span><span class="metric-label">Patients served across NHS digital platforms</span></div>
+        <div class="metric"><span class="metric-value">£4.5M+</span><span class="metric-label">NHS contract value enabled by ML decisions</span></div>
+        <div class="metric"><span class="metric-value">10x+</span><span class="metric-label">Less human effort on well-specified features, using AI agents</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="join join--down" aria-hidden="true">
+    <svg class="turn" viewBox="0 0 100 20">
+      <path d="M91.20 -1V3.6A3.00 3.00 0 0 1 88.2 6.60H11.8A9.80 9.80 0 0 0 2.00 16.4V21" fill="none" stroke="#B99BFF" stroke-width="1.36"/>
+      <path d="M91.20 -1V3.6A3.00 3.00 0 0 1 88.2 6.60H11.8A9.80 9.80 0 0 0 2.00 16.4V21" class="dot" data-lane="4" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M92.90 -1V3.6A4.70 4.70 0 0 1 88.2 8.30H11.8A8.10 8.10 0 0 0 3.70 16.4V21" fill="none" stroke="#3DB8FF" stroke-width="1.36"/>
+      <path d="M92.90 -1V3.6A4.70 4.70 0 0 1 88.2 8.30H11.8A8.10 8.10 0 0 0 3.70 16.4V21" class="dot" data-lane="3" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M94.60 -1V3.6A6.40 6.40 0 0 1 88.2 10.00H11.8A6.40 6.40 0 0 0 5.40 16.4V21" fill="none" stroke="#FF93C9" stroke-width="1.36"/>
+      <path d="M94.60 -1V3.6A6.40 6.40 0 0 1 88.2 10.00H11.8A6.40 6.40 0 0 0 5.40 16.4V21" class="dot" data-lane="2" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M96.30 -1V3.6A8.10 8.10 0 0 1 88.2 11.70H11.8A4.70 4.70 0 0 0 7.10 16.4V21" fill="none" stroke="#FFB100" stroke-width="1.36"/>
+      <path d="M96.30 -1V3.6A8.10 8.10 0 0 1 88.2 11.70H11.8A4.70 4.70 0 0 0 7.10 16.4V21" class="dot" data-lane="1" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M98.00 -1V3.6A9.80 9.80 0 0 1 88.2 13.40H11.8A3.00 3.00 0 0 0 8.80 16.4V21" fill="none" stroke="#FF5A3C" stroke-width="1.36"/>
+      <path d="M98.00 -1V3.6A9.80 9.80 0 0 1 88.2 13.40H11.8A3.00 3.00 0 0 0 8.80 16.4V21" class="dot" data-lane="0" data-u="1" data-pre="1" data-post="1"/>
+      </svg>
+  </div>
 
   <!-- PROBLEM -->
-  <section id="problem" class="page-section problem-section">
-    <div class="section-inner">
-      <h2 class="section-title reveal">Regulated AI is a different problem</h2>
-      <div class="problem-body reveal reveal-delay-1">
-        <p>The challenge AI faces in clinical trials, telehealth, and regulated healthcare is not technical. The technology works. The challenge is that every architectural decision, every model deployment, every data handling choice carries regulatory consequence. A governance failure is not a bad quarter. It is an audit finding, a contract loss, or in the worst case, a patient safety event.</p>
-        <p>Most technology advisors understand one side of this. They understand AI or they understand regulated environments. The combination — genuine technical depth alongside fluency in FDA 21 CFR Part 11, GCP, MHRA, ISO 42001, CQC, and HIPAA — is rare at senior level.</p>
-        <p>I have worked in this specific intersection for 25 years. Now AI agents are changing how the software itself is built, and the same test applies: can you show what was built, how it was verified, and who was accountable for it?</p>
-      </div>
+  <section id="problem" class="band band--light">
+    <div class="run run--left" aria-hidden="true"><i data-lane="4"></i><i data-lane="3"></i><i data-lane="2"></i><i data-lane="1"></i><i data-lane="0"></i></div>
+    <div class="inner inner--left problem-body">
+      <h2>Regulated AI is a different problem</h2>
+      <p>The challenge AI faces in clinical trials, telehealth, and regulated healthcare is not technical. The technology works. The challenge is that every architectural decision, every model deployment, every data handling choice carries regulatory consequence. A governance failure is not a bad quarter. It is an audit finding, a contract loss, or in the worst case, a patient safety event.</p>
+      <p>Most technology advisors understand one side of this. They understand AI or they understand regulated environments. The combination — genuine technical depth alongside fluency in FDA 21 CFR Part 11, GCP, MHRA, ISO 42001, CQC, and HIPAA — is rare at senior level.</p>
+      <p>I have worked in this specific intersection for 25 years. Now AI agents are changing how the software itself is built, and the same test applies: can you show what was built, how it was verified, and who was accountable for it?</p>
     </div>
   </section>
+
+  <div class="join join--up" aria-hidden="true">
+    <svg class="turn" viewBox="0 0 100 20">
+      <path d="M2.00 -1V3.6A9.80 9.80 0 0 0 11.8 13.40H88.2A3.00 3.00 0 0 1 91.20 16.4V21" fill="none" stroke="#B99BFF" stroke-width="1.36"/>
+      <path d="M2.00 -1V3.6A9.80 9.80 0 0 0 11.8 13.40H88.2A3.00 3.00 0 0 1 91.20 16.4V21" class="dot" data-lane="4" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M3.70 -1V3.6A8.10 8.10 0 0 0 11.8 11.70H88.2A4.70 4.70 0 0 1 92.90 16.4V21" fill="none" stroke="#3DB8FF" stroke-width="1.36"/>
+      <path d="M3.70 -1V3.6A8.10 8.10 0 0 0 11.8 11.70H88.2A4.70 4.70 0 0 1 92.90 16.4V21" class="dot" data-lane="3" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M5.40 -1V3.6A6.40 6.40 0 0 0 11.8 10.00H88.2A6.40 6.40 0 0 1 94.60 16.4V21" fill="none" stroke="#FF93C9" stroke-width="1.36"/>
+      <path d="M5.40 -1V3.6A6.40 6.40 0 0 0 11.8 10.00H88.2A6.40 6.40 0 0 1 94.60 16.4V21" class="dot" data-lane="2" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M7.10 -1V3.6A4.70 4.70 0 0 0 11.8 8.30H88.2A8.10 8.10 0 0 1 96.30 16.4V21" fill="none" stroke="#FFB100" stroke-width="1.36"/>
+      <path d="M7.10 -1V3.6A4.70 4.70 0 0 0 11.8 8.30H88.2A8.10 8.10 0 0 1 96.30 16.4V21" class="dot" data-lane="1" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M8.80 -1V3.6A3.00 3.00 0 0 0 11.8 6.60H88.2A9.80 9.80 0 0 1 98.00 16.4V21" fill="none" stroke="#FF5A3C" stroke-width="1.36"/>
+      <path d="M8.80 -1V3.6A3.00 3.00 0 0 0 11.8 6.60H88.2A9.80 9.80 0 0 1 98.00 16.4V21" class="dot" data-lane="0" data-u="1" data-pre="1" data-post="1"/>
+      </svg>
+  </div>
 
   <!-- SERVICES -->
-  <section id="services" class="page-section services-section">
-    <div class="section-inner">
-      <h2 class="section-title reveal">Five ways to work together</h2>
-      <p class="services-intro reveal reveal-delay-1">I’m open to joining a business full time, stepping in as interim CTO, or working with founders, boards and investors on a specific technology decision.</p>
+  <section id="services" class="band band--dark">
+    <div class="run run--right" aria-hidden="true"><i data-lane="4"></i><i data-lane="3"></i><i data-lane="2"></i><i data-lane="1"></i><i data-lane="0"></i></div>
+    <div class="inner inner--right">
+      <h2>Five ways to work together</h2>
+      <p class="section-intro">I’m open to joining a business full time, stepping in as interim CTO, or working with founders, boards and investors on a specific technology decision.</p>
 
-      <div class="service-card reveal">
-        <div class="service-tag">Full-time CTO, VP or Director roles</div>
+      <article class="service-card">
+        <p class="service-tag">Full-time CTO, VP or Director roles</p>
         <h3>Permanent technology leadership</h3>
-        <p class="service-body-p">I’m interested in joining a business where I can lead product and engineering teams through the transition to building software with AI agents. That can mean building a team from the ground up or working with an established team to change how it delivers.</p>
-        <p class="service-body-p">The work starts with people and responsibilities. Product managers need to describe the outcome clearly enough for engineers and agents to work from it. Engineers need to decide which work to delegate, set the architectural boundaries and verify what comes back. As a permanent leader, I want to own those changes over time, including hiring, developing the team and seeing how its decisions hold up as the product grows.</p>
-        <p class="service-body-p">My deepest experience is in HealthTech and clinical trials. I’m also interested in other regulated sectors and PE- or VC-backed businesses where this transition matters to the product and its customers.</p>
-        <a class="service-cta" href="#availability">Discuss a permanent leadership role &#8594;</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-tag">3 to 12 months &nbsp;|&nbsp; Regulated sector &nbsp;|&nbsp; Transformation and exit-ready</div>
+        <p class="service-lead">I’m interested in joining a business where I can lead product and engineering teams through the transition to building software with AI agents. That can mean building a team from the ground up or working with an established team to change how it delivers.</p>
+        <details>
+          <summary><span class="plus" aria-hidden="true">+</span>Full details<span class="sr-only">: Permanent technology leadership</span></summary>
+          <p>The work starts with people and responsibilities. Product managers need to describe the outcome clearly enough for engineers and agents to work from it. Engineers need to decide which work to delegate, set the architectural boundaries and verify what comes back. As a permanent leader, I want to own those changes over time, including hiring, developing the team and seeing how its decisions hold up as the product grows.</p>
+          <p>My deepest experience is in HealthTech and clinical trials. I’m also interested in other regulated sectors and PE- or VC-backed businesses where this transition matters to the product and its customers.</p>
+          <p><a class="service-cta" href="#availability">Discuss a permanent leadership role →</a></p>
+        </details>
+      </article>
+      <article class="service-card">
+        <p class="service-tag">3 to 12 months | Regulated sector | Transformation and exit-ready</p>
         <h3>Interim CTO</h3>
-        <p class="service-body-p">I step in as interim CTO when a business needs experienced technology leadership through a transition, a period of growth or preparation for exit. I work directly with the CEO and board, lead the engineering organisation, and carry accountability for technology strategy, AI delivery, and regulatory compliance — for as long as the mandate requires.</p>
-        <p class="service-body-p">This is not fractional in the diluted sense. When I take an interim mandate, it is the primary engagement. The business gets a CTO with full accountability, not a consultant who dips in once a week.</p>
-        <p class="service-subheading">What the mandate typically covers</p>
-        <ul class="service-list">
-          <li><strong>Agentic engineering transformation.</strong> Team structure, hiring, and ways of working built around AI agents: specification-driven delivery, automated verification, and human review before anything merges.</li>
-          <li><strong>AI strategy and delivery.</strong> What to build, in what sequence, with what governance in place. Built around your regulatory obligations and business model, not the latest benchmark.</li>
-          <li><strong>Regulatory compliance.</strong> Wherever the gap is — ISO 42001, ISO 27001, FDA, MHRA, GCP, CQC — I have closed it before in environments where getting it wrong had real consequences.</li>
-          <li><strong>Board and investor presence.</strong> I attend board meetings and investor sessions as your technology leadership voice. Your stakeholders can discuss technology decisions directly with the person accountable for delivery.</li>
-          <li><strong>IR35 status.</strong> Determined at engagement stage. Outside and inside IR35 rates are available.</li>
-        </ul>
-        <p class="service-subheading">Who it is for</p>
-        <p class="service-body-p">PE-backed HealthTech and RegTech scale-ups navigating transformation or preparing for exit. Series B and C companies where the technology organisation needs to be materially stronger before the next raise. Boards that need senior technology leadership in place quickly, without sacrificing quality.</p>
-        <p class="service-subheading">What you will have at 90 days</p>
-        <p class="service-body-p">A technology organisation that operates with more clarity, an AI programme that is moving toward production rather than pilot, and a board pack that reflects a function under control.</p>
-        <p class="service-pricing">Pricing: on request.</p>
-        <a class="service-cta" href="#availability">Get in touch about an interim engagement &#8594;</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-tag">Buy-side and sell-side &nbsp;|&nbsp; Fixed scope &nbsp;|&nbsp; Investor-ready output</div>
+        <p class="service-lead">I step in as interim CTO when a business needs experienced technology leadership through a transition, a period of growth or preparation for exit. I work directly with the CEO and board, lead the engineering organisation, and carry accountability for technology strategy, AI delivery, and regulatory compliance — for as long as the mandate requires.</p>
+        <details>
+          <summary><span class="plus" aria-hidden="true">+</span>Full details<span class="sr-only">: Interim CTO</span></summary>
+          <p>This is not fractional in the diluted sense. When I take an interim mandate, it is the primary engagement. The business gets a CTO with full accountability, not a consultant who dips in once a week.</p>
+          <h4>What the mandate typically covers</h4>
+          <ul>
+            <li><strong>Agentic engineering transformation.</strong> Team structure, hiring, and ways of working built around AI agents: specification-driven delivery, automated verification, and human review before anything merges.</li>
+            <li><strong>AI strategy and delivery.</strong> What to build, in what sequence, with what governance in place. Built around your regulatory obligations and business model, not the latest benchmark.</li>
+            <li><strong>Regulatory compliance.</strong> Wherever the gap is — ISO 42001, ISO 27001, FDA, MHRA, GCP, CQC — I have closed it before in environments where getting it wrong had real consequences.</li>
+            <li><strong>Board and investor presence.</strong> I attend board meetings and investor sessions as your technology leadership voice. Your stakeholders can discuss technology decisions directly with the person accountable for delivery.</li>
+            <li><strong>IR35 status.</strong> Determined at engagement stage. Outside and inside IR35 rates are available.</li>
+          </ul>
+          <h4>Who it is for</h4>
+          <p>PE-backed HealthTech and RegTech scale-ups navigating transformation or preparing for exit. Series B and C companies where the technology organisation needs to be materially stronger before the next raise. Boards that need senior technology leadership in place quickly, without sacrificing quality.</p>
+          <h4>What you will have at 90 days</h4>
+          <p>A technology organisation that operates with more clarity, an AI programme that is moving toward production rather than pilot, and a board pack that reflects a function under control.</p>
+          <p class="service-pricing">Pricing: on request.</p>
+          <p><a class="service-cta" href="#availability">Get in touch about an interim engagement →</a></p>
+        </details>
+      </article>
+      <article class="service-card">
+        <p class="service-tag">Buy-side and sell-side | Fixed scope | Investor-ready output</p>
         <h3>Technology due diligence</h3>
-        <p class="service-body-p">An independent technical assessment of a regulated technology business, delivered in a format that stands up to investor and board scrutiny. This is not a code review. It is a structured evaluation of technical risk, AI maturity, regulatory compliance posture, and team capability — the questions that determine whether an acquisition, investment, or fundraise carries hidden technical liability.</p>
-        <p class="service-body-p">I work on both sides of the transaction. Buy-side for PE and VC firms evaluating a target. Sell-side for founders preparing for Series B, Series C, or exit — where a credible technical assessment ahead of the process removes friction and prevents late-stage surprises.</p>
-        <p class="service-subheading">What the assessment covers</p>
-        <ul class="service-list">
-          <li><strong>Stack and architecture review.</strong> Scaling risks and decision points ahead.</li>
-          <li><strong>AI approach and maturity.</strong> What is actually in production versus what is on the roadmap, how far agentic development is really used in engineering, and whether both are appropriately controlled.</li>
-          <li><strong>Regulatory compliance posture.</strong> FDA, MHRA, ISO 27001, ISO 42001, GCP, HIPAA, EU AI Act readiness — assessed against the actual regulatory obligations of the business, not a generic checklist.</li>
-          <li><strong>Team and delivery evaluation.</strong> Is the engineering organisation structured correctly for this stage? Where are the capability and capacity gaps?</li>
-          <li><strong>Investment risk summary.</strong> A clear, honest, jargon-free assessment in a format suitable for board packs, investment committee presentations, and data rooms.</li>
-        </ul>
-        <p class="service-subheading">Who it is for</p>
-        <p class="service-body-p">PE firms and operating partners evaluating regulated HealthTech or clinical trials technology. VC investors who need independent technical verification before a round closes. Founders preparing for a funding process who want to identify and address technical risk before investors do.</p>
-        <p class="service-subheading">What you will have at the end</p>
-        <p class="service-body-p">A document you can put in front of your investment committee, your board, or your acquirer. The kind of assessment that gives senior stakeholders confidence rather than questions.</p>
-        <p class="service-pricing">Pricing: on request. Scoped per engagement.</p>
-        <a class="service-cta" href="#availability">Get in touch about due diligence &#8594;</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-tag">6 to 8 weeks &nbsp;|&nbsp; Fixed deliverables &nbsp;|&nbsp; ISO 42001 and EU AI Act</div>
+        <p class="service-lead">An independent technical assessment of a regulated technology business, delivered in a format that stands up to investor and board scrutiny. This is not a code review. It is a structured evaluation of technical risk, AI maturity, regulatory compliance posture, and team capability — the questions that determine whether an acquisition, investment, or fundraise carries hidden technical liability.</p>
+        <details>
+          <summary><span class="plus" aria-hidden="true">+</span>Full details<span class="sr-only">: Technology due diligence</span></summary>
+          <p>I work on both sides of the transaction. Buy-side for PE and VC firms evaluating a target. Sell-side for founders preparing for Series B, Series C, or exit — where a credible technical assessment ahead of the process removes friction and prevents late-stage surprises.</p>
+          <h4>What the assessment covers</h4>
+          <ul>
+            <li><strong>Stack and architecture review.</strong> Scaling risks and decision points ahead.</li>
+            <li><strong>AI approach and maturity.</strong> What is actually in production versus what is on the roadmap, how far agentic development is really used in engineering, and whether both are appropriately controlled.</li>
+            <li><strong>Regulatory compliance posture.</strong> FDA, MHRA, ISO 27001, ISO 42001, GCP, HIPAA, EU AI Act readiness — assessed against the actual regulatory obligations of the business, not a generic checklist.</li>
+            <li><strong>Team and delivery evaluation.</strong> Is the engineering organisation structured correctly for this stage? Where are the capability and capacity gaps?</li>
+            <li><strong>Investment risk summary.</strong> A clear, honest, jargon-free assessment in a format suitable for board packs, investment committee presentations, and data rooms.</li>
+          </ul>
+          <h4>Who it is for</h4>
+          <p>PE firms and operating partners evaluating regulated HealthTech or clinical trials technology. VC investors who need independent technical verification before a round closes. Founders preparing for a funding process who want to identify and address technical risk before investors do.</p>
+          <h4>What you will have at the end</h4>
+          <p>A document you can put in front of your investment committee, your board, or your acquirer. The kind of assessment that gives senior stakeholders confidence rather than questions.</p>
+          <p class="service-pricing">Pricing: on request. Scoped per engagement.</p>
+          <p><a class="service-cta" href="#availability">Get in touch about due diligence →</a></p>
+        </details>
+      </article>
+      <article class="service-card">
+        <p class="service-tag">6 to 8 weeks | Fixed deliverables | ISO 42001 and EU AI Act</p>
         <h3>AI governance sprint</h3>
-        <p class="service-body-p">A time-boxed engagement for regulated organisations that have AI in use or in development and need the governance framework to match. In six to eight weeks, we go from "we have AI running in parts of the business" to "we have a governance framework we can defend to a regulator, an auditor, or a board."</p>
-        <p class="service-body-p">ISO 42001 was published in December 2023. Most implementation guidance in the market is theoretical. I have led implementation work at two regulated healthcare organisations. The sprint is built around that direct experience, not around reading the standard.</p>
-        <p class="service-subheading">What the sprint covers</p>
-        <ul class="service-list">
-          <li><strong>AI use audit.</strong> Every AI system in use across the organisation, approved and unapproved. You will know what is actually running before the sprint ends, because shadow AI is always the first finding.</li>
-          <li><strong>ISO 42001 gap analysis.</strong> Where the current state sits against the standard, with a clear and prioritised path to certification readiness.</li>
-          <li><strong>EU AI Act compliance posture.</strong> Which systems fall under which risk tier, what obligations apply, and what needs to change, and by when.</li>
-          <li><strong>Governance framework design.</strong> Policies, review processes, human oversight structures, and documentation in implementable form — not a PowerPoint.</li>
-          <li><strong>90-day implementation roadmap.</strong> What to do after the sprint ends, in what order, with what resources.</li>
-        </ul>
-        <p class="service-subheading">Who it is for</p>
-        <p class="service-body-p">HealthTech, clinical trials, and MedTech companies preparing for ISO 42001 certification. Boards and leadership teams facing regulatory scrutiny of AI systems. PE portfolio companies where an upcoming audit includes AI governance as a scope item.</p>
-        <p class="service-subheading">What you will have at the end</p>
-        <p class="service-body-p">A governance framework you can implement, a clear certification readiness position, and a regulator-ready evidence trail for the AI systems currently in production.</p>
-        <p class="service-pricing">Pricing: fixed fee. On request.</p>
-        <a class="service-cta" href="#availability">Get in touch about an AI governance sprint &#8594;</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-tag">Rolling monthly &nbsp;|&nbsp; Light touch &nbsp;|&nbsp; By referral or application</div>
+        <p class="service-lead">A time-boxed engagement for regulated organisations that have AI in use or in development and need the governance framework to match. In six to eight weeks, we go from "we have AI running in parts of the business" to "we have a governance framework we can defend to a regulator, an auditor, or a board."</p>
+        <details>
+          <summary><span class="plus" aria-hidden="true">+</span>Full details<span class="sr-only">: AI governance sprint</span></summary>
+          <p>ISO 42001 was published in December 2023. Most implementation guidance in the market is theoretical. I have led implementation work at two regulated healthcare organisations. The sprint is built around that direct experience, not around reading the standard.</p>
+          <h4>What the sprint covers</h4>
+          <ul>
+            <li><strong>AI use audit.</strong> Every AI system in use across the organisation, approved and unapproved. You will know what is actually running before the sprint ends, because shadow AI is always the first finding.</li>
+            <li><strong>ISO 42001 gap analysis.</strong> Where the current state sits against the standard, with a clear and prioritised path to certification readiness.</li>
+            <li><strong>EU AI Act compliance posture.</strong> Which systems fall under which risk tier, what obligations apply, and what needs to change, and by when.</li>
+            <li><strong>Governance framework design.</strong> Policies, review processes, human oversight structures, and documentation in implementable form — not a PowerPoint.</li>
+            <li><strong>90-day implementation roadmap.</strong> What to do after the sprint ends, in what order, with what resources.</li>
+          </ul>
+          <h4>Who it is for</h4>
+          <p>HealthTech, clinical trials, and MedTech companies preparing for ISO 42001 certification. Boards and leadership teams facing regulatory scrutiny of AI systems. PE portfolio companies where an upcoming audit includes AI governance as a scope item.</p>
+          <h4>What you will have at the end</h4>
+          <p>A governance framework you can implement, a clear certification readiness position, and a regulator-ready evidence trail for the AI systems currently in production.</p>
+          <p class="service-pricing">Pricing: fixed fee. On request.</p>
+          <p><a class="service-cta" href="#availability">Get in touch about an AI governance sprint →</a></p>
+        </details>
+      </article>
+      <article class="service-card">
+        <p class="service-tag">Rolling monthly | Light touch | By referral or application</p>
         <h3>Board and strategic advisory</h3>
-        <p class="service-body-p">An independent senior technology voice for boards and founders who have engineering leadership in place but want external perspective at the level where technology decisions intersect with investment strategy, regulatory risk, and commercial outcomes.</p>
-        <p class="service-body-p">I work with a small number of organisations at this level at any one time. The value is in genuine independence: no vendor relationships, no equity position, no incentive other than giving you an honest view.</p>
-        <p class="service-subheading">What this looks like in practice</p>
-        <ul class="service-list">
-          <li><strong>Quarterly technology strategy review.</strong> A half-day session reviewing where the technology organisation is against where it needs to be, with written output suitable for board circulation.</li>
-          <li><strong>Investor call preparation.</strong> Framing technical progress in commercial language, anticipating hard questions before they are asked in the room.</li>
-          <li><strong>Technical risk assessment for board packs.</strong> An independent read of the technology section before it goes to the board or an investor.</li>
-          <li><strong>On-call availability for major decisions.</strong> Architecture changes, AI stack choices, significant vendor contracts. One to two hours a month for the decisions that benefit from a senior external view.</li>
-        </ul>
-        <p class="service-subheading">Who it is for</p>
-        <p class="service-body-p">Series B and later founders who have a CTO or senior engineer but want an independent perspective at board level. PE operating partners who want ongoing technical oversight of portfolio companies. Boards where regulated technology and AI governance decisions need a credible non-executive voice.</p>
-        <p class="service-pricing">Pricing: monthly retainer. On request. By referral or application.</p>
-        <a class="service-cta" href="#availability">Apply for board advisory &#8594;</a>
-      </div>
+        <p class="service-lead">An independent senior technology voice for boards and founders who have engineering leadership in place but want external perspective at the level where technology decisions intersect with investment strategy, regulatory risk, and commercial outcomes.</p>
+        <details>
+          <summary><span class="plus" aria-hidden="true">+</span>Full details<span class="sr-only">: Board and strategic advisory</span></summary>
+          <p>I work with a small number of organisations at this level at any one time. The value is in genuine independence: no vendor relationships, no equity position, no incentive other than giving you an honest view.</p>
+          <h4>What this looks like in practice</h4>
+          <ul>
+            <li><strong>Quarterly technology strategy review.</strong> A half-day session reviewing where the technology organisation is against where it needs to be, with written output suitable for board circulation.</li>
+            <li><strong>Investor call preparation.</strong> Framing technical progress in commercial language, anticipating hard questions before they are asked in the room.</li>
+            <li><strong>Technical risk assessment for board packs.</strong> An independent read of the technology section before it goes to the board or an investor.</li>
+            <li><strong>On-call availability for major decisions.</strong> Architecture changes, AI stack choices, significant vendor contracts. One to two hours a month for the decisions that benefit from a senior external view.</li>
+          </ul>
+          <h4>Who it is for</h4>
+          <p>Series B and later founders who have a CTO or senior engineer but want an independent perspective at board level. PE operating partners who want ongoing technical oversight of portfolio companies. Boards where regulated technology and AI governance decisions need a credible non-executive voice.</p>
+          <p class="service-pricing">Pricing: monthly retainer. On request. By referral or application.</p>
+          <p><a class="service-cta" href="#availability">Apply for board advisory →</a></p>
+        </details>
+      </article>
     </div>
   </section>
+
+  <div class="join join--down" aria-hidden="true">
+    <svg class="turn" viewBox="0 0 100 20">
+      <path d="M91.20 -1V3.6A3.00 3.00 0 0 1 88.2 6.60H11.8A9.80 9.80 0 0 0 2.00 16.4V21" fill="none" stroke="#B99BFF" stroke-width="1.36"/>
+      <path d="M91.20 -1V3.6A3.00 3.00 0 0 1 88.2 6.60H11.8A9.80 9.80 0 0 0 2.00 16.4V21" class="dot" data-lane="4" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M92.90 -1V3.6A4.70 4.70 0 0 1 88.2 8.30H11.8A8.10 8.10 0 0 0 3.70 16.4V21" fill="none" stroke="#3DB8FF" stroke-width="1.36"/>
+      <path d="M92.90 -1V3.6A4.70 4.70 0 0 1 88.2 8.30H11.8A8.10 8.10 0 0 0 3.70 16.4V21" class="dot" data-lane="3" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M94.60 -1V3.6A6.40 6.40 0 0 1 88.2 10.00H11.8A6.40 6.40 0 0 0 5.40 16.4V21" fill="none" stroke="#FF93C9" stroke-width="1.36"/>
+      <path d="M94.60 -1V3.6A6.40 6.40 0 0 1 88.2 10.00H11.8A6.40 6.40 0 0 0 5.40 16.4V21" class="dot" data-lane="2" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M96.30 -1V3.6A8.10 8.10 0 0 1 88.2 11.70H11.8A4.70 4.70 0 0 0 7.10 16.4V21" fill="none" stroke="#FFB100" stroke-width="1.36"/>
+      <path d="M96.30 -1V3.6A8.10 8.10 0 0 1 88.2 11.70H11.8A4.70 4.70 0 0 0 7.10 16.4V21" class="dot" data-lane="1" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M98.00 -1V3.6A9.80 9.80 0 0 1 88.2 13.40H11.8A3.00 3.00 0 0 0 8.80 16.4V21" fill="none" stroke="#FF5A3C" stroke-width="1.36"/>
+      <path d="M98.00 -1V3.6A9.80 9.80 0 0 1 88.2 13.40H11.8A3.00 3.00 0 0 0 8.80 16.4V21" class="dot" data-lane="0" data-u="1" data-pre="1" data-post="1"/>
+      </svg>
+  </div>
 
   <!-- ABOUT -->
-  <section id="about" class="page-section about-section">
-    <div class="section-inner">
-      <h2 class="section-title reveal">Background</h2>
+  <section id="about" class="band band--light">
+    <div class="run run--left" aria-hidden="true"><i data-lane="4"></i><i data-lane="3"></i><i data-lane="2"></i><i data-lane="1"></i><i data-lane="0"></i></div>
+    <div class="inner inner--left">
+      <h2>Background</h2>
       <div class="about-layout">
-        <div class="about-text reveal reveal-delay-1">
+        <img class="about-photo" src="andy.jpg" alt="Andy Herron-Newell" width="400" height="400" loading="lazy">
+        <div class="about-text">
           <p>As CTO of Wanda Health (July to December 2026), I built an in-house product and engineering team around a new way of delivering software. AI agents carried out much of the implementation. Engineers retained responsibility for architecture, verification and the decision to accept the work. On well-specified features, audited work showed a more than tenfold reduction in human effort.</p>
-          <p>Earlier, I scaled the Q doctor telehealth platform 30 times during the pandemic without a platform failure, led AI work there that contributed to &#163;4.5M in NHS contract wins, and led a technology organisation of more than 40 people at TRI.</p>
+          <p>Earlier, I scaled the Q doctor telehealth platform 30 times during the pandemic without a platform failure, led AI work there that contributed to £4.5M in NHS contract wins, and led a technology organisation of more than 40 people at TRI.</p>
           <p>I currently hold a retained role as a fractional, hands-on CTO at a UK-based stealth startup.</p>
           <p>I am a registered expert with Third Bridge, covering eClinical technology, clinical trials software, and AI in regulated healthcare.</p>
-          <div class="credentials-block">
-            <span class="credentials-label">Regulated sector credentials</span>
-            <p class="credentials-text">FDA 21 CFR Part 11 and Part 50/56 &nbsp;|&nbsp; GCP / ICH E6 &nbsp;|&nbsp; EMA CTR &nbsp;|&nbsp; MHRA &nbsp;|&nbsp; HIPAA &nbsp;|&nbsp; ISO 42001 &nbsp;|&nbsp; ISO 27001 &nbsp;|&nbsp; ISO 13485 &nbsp;|&nbsp; CQC &nbsp;|&nbsp; DTAC &nbsp;|&nbsp; DSP Toolkit &nbsp;|&nbsp; DCB0129 &nbsp;|&nbsp; GAMP 5 &nbsp;|&nbsp; CSV / CSA</p>
-          </div>
-        </div>
-        <div class="about-photo reveal reveal-delay-2">
-          <img src="andy.jpg" alt="Andy Herron-Newell">
         </div>
       </div>
+      <h3 class="credentials-label">Regulated sector credentials</h3>
+      <ul class="credentials">
+        <li>FDA 21 CFR Part 11 and Part 50/56</li>
+        <li>GCP / ICH E6</li>
+        <li>EMA CTR</li>
+        <li>MHRA</li>
+        <li>HIPAA</li>
+        <li>ISO 42001</li>
+        <li>ISO 27001</li>
+        <li>ISO 13485</li>
+        <li>CQC</li>
+        <li>DTAC</li>
+        <li>DSP Toolkit</li>
+        <li>DCB0129</li>
+        <li>GAMP 5</li>
+        <li>CSV / CSA</li>
+      </ul>
     </div>
   </section>
+
+  <div class="join join--up" aria-hidden="true">
+    <svg class="turn" viewBox="0 0 100 20">
+      <path d="M2.00 -1V3.6A9.80 9.80 0 0 0 11.8 13.40H88.2A3.00 3.00 0 0 1 91.20 16.4V21" fill="none" stroke="#B99BFF" stroke-width="1.36"/>
+      <path d="M2.00 -1V3.6A9.80 9.80 0 0 0 11.8 13.40H88.2A3.00 3.00 0 0 1 91.20 16.4V21" class="dot" data-lane="4" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M3.70 -1V3.6A8.10 8.10 0 0 0 11.8 11.70H88.2A4.70 4.70 0 0 1 92.90 16.4V21" fill="none" stroke="#3DB8FF" stroke-width="1.36"/>
+      <path d="M3.70 -1V3.6A8.10 8.10 0 0 0 11.8 11.70H88.2A4.70 4.70 0 0 1 92.90 16.4V21" class="dot" data-lane="3" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M5.40 -1V3.6A6.40 6.40 0 0 0 11.8 10.00H88.2A6.40 6.40 0 0 1 94.60 16.4V21" fill="none" stroke="#FF93C9" stroke-width="1.36"/>
+      <path d="M5.40 -1V3.6A6.40 6.40 0 0 0 11.8 10.00H88.2A6.40 6.40 0 0 1 94.60 16.4V21" class="dot" data-lane="2" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M7.10 -1V3.6A4.70 4.70 0 0 0 11.8 8.30H88.2A8.10 8.10 0 0 1 96.30 16.4V21" fill="none" stroke="#FFB100" stroke-width="1.36"/>
+      <path d="M7.10 -1V3.6A4.70 4.70 0 0 0 11.8 8.30H88.2A8.10 8.10 0 0 1 96.30 16.4V21" class="dot" data-lane="1" data-u="1" data-pre="1" data-post="1"/>
+      <path d="M8.80 -1V3.6A3.00 3.00 0 0 0 11.8 6.60H88.2A9.80 9.80 0 0 1 98.00 16.4V21" fill="none" stroke="#FF5A3C" stroke-width="1.36"/>
+      <path d="M8.80 -1V3.6A3.00 3.00 0 0 0 11.8 6.60H88.2A9.80 9.80 0 0 1 98.00 16.4V21" class="dot" data-lane="0" data-u="1" data-pre="1" data-post="1"/>
+      </svg>
+  </div>
 
   <!-- WRITING -->
-  <section id="writing" class="page-section writing-section">
-    <div class="section-inner">
-      <h2 class="section-title reveal">Writing</h2>
-      <p class="writing-intro reveal reveal-delay-1">I write about what changes when AI agents become part of a software team’s daily work, from specifying a feature and reviewing agent-written code to the decisions a CTO remains accountable for.</p>
-      <div class="articles-list">
-        <a class="article-card reveal reveal-delay-1" href="https://www.linkedin.com/pulse/hands-on-cto-age-agentic-development-andy-herron-newell-sqnxe" target="_blank" rel="noopener">
-          <div>
-            <h3>The hands-on CTO in the age of agentic development</h3>
-            <p class="article-blurb">How Codex, Claude Code, and AI-native workflows have changed the way I operate.</p>
-          </div>
-          <span class="article-link-label">Read on LinkedIn &#8594;</span>
-        </a>
-        <a class="article-card reveal reveal-delay-2" href="https://www.linkedin.com/pulse/from-autocomplete-autonomous-9-levels-ai-engineering-herron-newell-lwvwe" target="_blank" rel="noopener">
-          <div>
-            <h3>Scaling team and AI tools: war stories</h3>
-            <p class="article-blurb">What actually happens when you try to grow an engineering organisation and adopt AI tooling at the same time.</p>
-          </div>
-          <span class="article-link-label">Read on LinkedIn &#8594;</span>
-        </a>
-        <a class="article-card reveal reveal-delay-3" href="https://www.linkedin.com/pulse/most-digital-health-ctos-have-never-had-clinical-andy-herron-newell-yipwe" target="_blank" rel="noopener">
-          <div>
-            <h3>CQC regulation: what most digital health CTOs never face</h3>
-            <p class="article-blurb">Most digital health CTOs will never be CQC regulated. I was. Here is what that actually involves.</p>
-          </div>
-          <span class="article-link-label">Read on LinkedIn &#8594;</span>
-        </a>
-      </div>
-      <a class="writing-all-link reveal" href="https://www.linkedin.com/in/andyherron/recent-activity/articles/" target="_blank" rel="noopener">All writing on LinkedIn &#8594;</a>
+  <section id="writing" class="band band--dark band--writing">
+    <div class="run run--right" aria-hidden="true"><i data-lane="4"></i><i data-lane="3"></i><i data-lane="2"></i><i data-lane="1"></i><i data-lane="0"></i></div>
+    <div class="inner inner--right">
+      <h2>Writing</h2>
+      <p class="section-intro">I write about what changes when AI agents become part of a software team’s daily work, from specifying a feature and reviewing agent-written code to the decisions a CTO remains accountable for.</p>
+      <a class="article" href="https://www.linkedin.com/pulse/hands-on-cto-age-agentic-development-andy-herron-newell-sqnxe" target="_blank" rel="noopener">
+        <h3>The hands-on CTO in the age of agentic development</h3>
+        <span class="article-blurb">How Codex, Claude Code, and AI-native workflows have changed the way I operate.</span>
+        <span class="article-link">Read on LinkedIn →</span>
+      </a>
+      <a class="article" href="https://www.linkedin.com/pulse/from-autocomplete-autonomous-9-levels-ai-engineering-herron-newell-lwvwe" target="_blank" rel="noopener">
+        <h3>Scaling team and AI tools: war stories</h3>
+        <span class="article-blurb">What actually happens when you try to grow an engineering organisation and adopt AI tooling at the same time.</span>
+        <span class="article-link">Read on LinkedIn →</span>
+      </a>
+      <a class="article" href="https://www.linkedin.com/pulse/most-digital-health-ctos-have-never-had-clinical-andy-herron-newell-yipwe" target="_blank" rel="noopener">
+        <h3>CQC regulation: what most digital health CTOs never face</h3>
+        <span class="article-blurb">Most digital health CTOs will never be CQC regulated. I was. Here is what that actually involves.</span>
+        <span class="article-link">Read on LinkedIn →</span>
+      </a>
+      <p><a class="writing-all" href="https://www.linkedin.com/in/andyherron/recent-activity/articles/" target="_blank" rel="noopener">All writing on LinkedIn →</a></p>
     </div>
   </section>
 
+  <!-- Each strand ends in its own shower head -->
+  <div class="finish" aria-hidden="true">
+    <svg class="heads" viewBox="0 0 100 34">
+      <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB100" stop-opacity="0"/><stop offset="1" stop-color="#FFB100"/></linearGradient></defs>
+      <path d="M91.20 -1V3.6A3.00 3.00 0 0 1 88.2 6.60H13A3 3 0 0 0 10 9.60V21" fill="none" stroke="#B99BFF" stroke-width="1.36"/>
+      <path d="M9.32 19.4H10.68C10.9 22.4 19.3 21.4 19.3 25V26.4H0.6999999999999993V25C0.6999999999999993 21.4 9.1 22.4 9.32 19.4Z" fill="#B99BFF"/>
+      <path d="M92.90 -1V3.6A4.70 4.70 0 0 1 88.2 8.30H33A3 3 0 0 0 30 11.30V21" fill="none" stroke="#3DB8FF" stroke-width="1.36"/>
+      <path d="M29.32 19.4H30.68C30.9 22.4 39.3 21.4 39.3 25V26.4H20.7V25C20.7 21.4 29.1 22.4 29.32 19.4Z" fill="#3DB8FF"/>
+      <path d="M94.60 -1V3.6A6.40 6.40 0 0 1 88.2 10.00H53A3 3 0 0 0 50 13.00V21" fill="none" stroke="#FF93C9" stroke-width="1.36"/>
+      <path d="M49.32 19.4H50.68C50.9 22.4 59.3 21.4 59.3 25V26.4H40.7V25C40.7 21.4 49.1 22.4 49.32 19.4Z" fill="#FF93C9"/>
+      <path d="M96.30 -1V3.6A8.10 8.10 0 0 1 88.2 11.70H73A3 3 0 0 0 70 14.70V21" fill="none" stroke="#FFB100" stroke-width="1.36"/>
+      <path d="M69.32 19.4H70.68C70.9 22.4 79.3 21.4 79.3 25V26.4H60.7V25C60.7 21.4 69.1 22.4 69.32 19.4Z" fill="#FFB100"/>
+      <path d="M98.00 -1V7C98.00 13.5 90 12.5 90 19V21" fill="none" stroke="#FF5A3C" stroke-width="1.36"/>
+      <path d="M89.32 19.4H90.68C90.9 22.4 99.3 21.4 99.3 25V26.4H80.7V25C80.7 21.4 89.1 22.4 89.32 19.4Z" fill="#FF5A3C"/>
+      <path d="M91.20 -1V3.6A3.00 3.00 0 0 1 88.2 6.60H13A3 3 0 0 0 10 9.60V21" class="dot" data-lane="4" data-u="1" data-pre="1" data-post="0"/>
+      <path d="M10 21L3.46 25.6Q2.40 26.4 2.17 27.6L1.34 35" class="dot" data-branch="1" data-lane="4" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M10 21L6.73 25.6Q6.20 26.4 6.09 27.6L5.67 35" class="dot" data-branch="1" data-lane="4" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M10 21L10.00 25.6Q10.00 26.4 10.00 27.6L10.00 35" class="dot" data-branch="1" data-lane="4" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M10 21L13.27 25.6Q13.80 26.4 13.91 27.6L14.33 35" class="dot" data-branch="1" data-lane="4" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M10 21L16.54 25.6Q17.60 26.4 17.83 27.6L18.66 35" class="dot" data-branch="1" data-lane="4" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M92.90 -1V3.6A4.70 4.70 0 0 1 88.2 8.30H33A3 3 0 0 0 30 11.30V21" class="dot" data-lane="3" data-u="1" data-pre="1" data-post="0"/>
+      <path d="M30 21L23.46 25.6Q22.40 26.4 22.17 27.6L21.34 35" class="dot" data-branch="1" data-lane="3" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M30 21L26.73 25.6Q26.20 26.4 26.09 27.6L25.67 35" class="dot" data-branch="1" data-lane="3" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M30 21L30.00 25.6Q30.00 26.4 30.00 27.6L30.00 35" class="dot" data-branch="1" data-lane="3" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M30 21L33.27 25.6Q33.80 26.4 33.91 27.6L34.33 35" class="dot" data-branch="1" data-lane="3" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M30 21L36.54 25.6Q37.60 26.4 37.83 27.6L38.66 35" class="dot" data-branch="1" data-lane="3" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M94.60 -1V3.6A6.40 6.40 0 0 1 88.2 10.00H53A3 3 0 0 0 50 13.00V21" class="dot" data-lane="2" data-u="1" data-pre="1" data-post="0"/>
+      <path d="M50 21L43.46 25.6Q42.40 26.4 42.17 27.6L41.34 35" class="dot" data-branch="1" data-lane="2" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M50 21L46.73 25.6Q46.20 26.4 46.09 27.6L45.67 35" class="dot" data-branch="1" data-lane="2" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M50 21L50.00 25.6Q50.00 26.4 50.00 27.6L50.00 35" class="dot" data-branch="1" data-lane="2" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M50 21L53.27 25.6Q53.80 26.4 53.91 27.6L54.33 35" class="dot" data-branch="1" data-lane="2" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M50 21L56.54 25.6Q57.60 26.4 57.83 27.6L58.66 35" class="dot" data-branch="1" data-lane="2" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M96.30 -1V3.6A8.10 8.10 0 0 1 88.2 11.70H73A3 3 0 0 0 70 14.70V21" class="dot" data-lane="1" data-u="1" data-pre="1" data-post="0"/>
+      <path d="M70 21L63.46 25.6Q62.40 26.4 62.17 27.6L61.34 35" class="dot" data-branch="1" data-lane="1" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M70 21L66.73 25.6Q66.20 26.4 66.09 27.6L65.67 35" class="dot" data-branch="1" data-lane="1" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M70 21L70.00 25.6Q70.00 26.4 70.00 27.6L70.00 35" class="dot" data-branch="1" data-lane="1" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M70 21L73.27 25.6Q73.80 26.4 73.91 27.6L74.33 35" class="dot" data-branch="1" data-lane="1" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M70 21L76.54 25.6Q77.60 26.4 77.83 27.6L78.66 35" class="dot" data-branch="1" data-lane="1" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M98.00 -1V7C98.00 13.5 90 12.5 90 19V21" class="dot" data-lane="0" data-u="1" data-pre="1" data-post="0"/>
+      <path d="M90 21L83.46 25.6Q82.40 26.4 82.17 27.6L81.34 35" class="dot" data-branch="1" data-lane="0" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M90 21L86.73 25.6Q86.20 26.4 86.09 27.6L85.67 35" class="dot" data-branch="1" data-lane="0" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M90 21L90.00 25.6Q90.00 26.4 90.00 27.6L90.00 35" class="dot" data-branch="1" data-lane="0" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M90 21L93.27 25.6Q93.80 26.4 93.91 27.6L94.33 35" class="dot" data-branch="1" data-lane="0" data-u="1" data-pre="0" data-post="0"/>
+      <path d="M90 21L96.54 25.6Q97.60 26.4 97.83 27.6L98.66 35" class="dot" data-branch="1" data-lane="0" data-u="1" data-pre="0" data-post="0"/>
+      <rect x="0" y="27.4" width="100" height="6.7" fill="url(#fade)"/>
+      </svg>
+  </div>
+
   <!-- AVAILABILITY -->
-  <section id="availability" class="page-section availability-section">
-    <div class="section-inner">
-      <h2 class="section-title reveal">Availability</h2>
-      <div class="availability-layout">
-        <div class="avail-text reveal reveal-delay-1">
+  <section id="availability" class="availability">
+    <div class="wrap">
+      <h2>Availability</h2>
+      <div class="avail-layout">
+        <div class="avail-text">
           <p>If you’re hiring a permanent CTO, VP or Director, I’d like to hear what you’re building, how your product and engineering teams work today, and what you want the new leader to change.</p>
           <p>I also welcome enquiries about interim leadership, due diligence, AI governance and board advisory.</p>
           <p>Interim and fractional engagements, due diligence work, and governance sprints can move faster depending on current capacity.</p>
           <p><strong>The right way to start:</strong> Tell me what you are working on and what the specific challenge is. I respond personally. If there is a fit, we will take it from there quickly.</p>
-          <div class="contact-details">
-            <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a>
-            <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-          <p class="contact-location">Based in Berkhamsted, Hertfordshire. London: 35 minutes.</p>
+          <p class="contact-details">
+          <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a>
+          <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn</a>
+          </p>
+          <p>Based in Berkhamsted, Hertfordshire. London: 35 minutes.</p>
         </div>
-        <div class="reveal reveal-delay-2">
-          <!-- TODO: replace YOUR_ACCESS_KEY with the key from web3forms.com -->
-          <form class="contact-form" id="contact-form">
-            <input type="hidden" name="access_key" value="0c1ed036-4031-4e45-893b-88e7b4118eea">
-            <input type="hidden" name="subject" value="New enquiry — herron-newell.me">
-            <input type="hidden" name="from_name" value="herron-newell.me contact form">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required autocomplete="name">
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required autocomplete="email">
-            </div>
-            <div class="form-group">
-              <label for="organisation">Organisation</label>
-              <input type="text" id="organisation" name="organisation" autocomplete="organization">
-            </div>
-            <div class="form-group">
-              <label for="message">What you are working on</label>
-              <textarea id="message" name="message" required></textarea>
-            </div>
-            <button type="submit" class="form-submit" disabled>Send</button>
+        <div class="avail-form">
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="0c1ed036-4031-4e45-893b-88e7b4118eea">
+        <input type="hidden" name="subject" value="New enquiry — herron-newell.me">
+        <input type="hidden" name="from_name" value="herron-newell.me contact form">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="Enter a full email address, such as name@example.com">
+            <label for="organisation">Organisation</label>
+            <input type="text" id="organisation" name="organisation" autocomplete="organization">
+            <label for="message">What you are working on</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <button type="submit" class="form-submit">Send</button>
+            <p id="form-error" class="form-error" role="alert" hidden>Something went wrong — please email <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a> directly.</p>
           </form>
-          <div class="form-success" id="form-success" hidden>
+          <div id="form-success" class="form-success" tabindex="-1" hidden>
             <p class="form-success-heading">Message sent.</p>
-            <p class="form-success-body">Thank you for getting in touch. I respond personally — you will hear from me directly.</p>
+            <p>Thank you for getting in touch. I respond personally — you will hear from me directly.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- FOOTER -->
-  <footer id="contact" class="site-footer">
+<!-- FOOTER -->
+<footer id="contact" class="site-footer">
+  <div class="wrap">
     <p class="footer-name">Andy Herron&#8209;Newell</p>
-    <p class="footer-tagline">CTO &nbsp;|&nbsp; Agentic AI Engineering &nbsp;|&nbsp; AI Governance &amp; Due Diligence</p>
+    <p>CTO | Agentic AI Engineering | AI Governance &amp; Due Diligence</p>
     <nav class="footer-links" aria-label="Footer links">
       <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a>
     </nav>
-    <p class="footer-copy">&copy; <span id="copyright-year">2026</span> Andy Herron&#8209;Newell</p>
-  </footer>
+    <p>&copy; <span id="copyright-year">2026</span> Andy Herron&#8209;Newell</p>
+    <button type="button" id="motion-toggle" class="motion-toggle">Pause animation</button>
+  </div>
+</footer>
 
-  <script>
-    function updateCopyrightYear() {
-      const now = new Date();
-      document.getElementById('copyright-year').textContent = now.getFullYear();
-      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-      setTimeout(updateCopyrightYear, nextMidnight - now);
+<script>
+  // Copyright year: set on load, at each local midnight, and on returning to the tab
+  const yearEl = document.getElementById('copyright-year');
+  let yearTimer;
+  function updateCopyrightYear() {
+    const now = new Date();
+    yearEl.textContent = now.getFullYear();
+    clearTimeout(yearTimer);
+    yearTimer = setTimeout(updateCopyrightYear, new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now);
+  }
+  updateCopyrightYear();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCopyrightYear(); });
+  window.addEventListener('pageshow', updateCopyrightYear);
+
+  // Ribbons: line the dots up so each strand reads as one stream down the whole page.
+  // Segments are walked in page order, carrying each strand's running length (in vw).
+  const GAP = 3.75;
+  const segments = document.querySelectorAll('[data-lane]');
+  function alignDots() {
+    const vw = window.innerWidth / 100;
+    const travelled = [0, 0, 0, 0, 0];
+    const lengths = [...segments].map(el => {
+      if (!el.dataset.u) return { pre: 0, len: (el.parentNode.clientHeight - 4) / vw };
+      const u = +el.dataset.u;
+      const pre = el.dataset.pre / u;
+      return { pre, len: el.getTotalLength() / u - pre - el.dataset.post / u };
+    });
+    segments.forEach((el, i) => {
+      const lane = +el.dataset.lane;
+      const start = travelled[lane] - lengths[i].pre;
+      el.style.setProperty('--o', (((start % GAP) + GAP) % GAP).toFixed(3));
+      if (!el.dataset.branch) travelled[lane] += lengths[i].len;
+    });
+  }
+  alignDots();
+  new ResizeObserver(alignDots).observe(document.getElementById('main'));
+
+  const motionToggle = document.getElementById('motion-toggle');
+  motionToggle.addEventListener('click', () => {
+    const paused = document.body.classList.toggle('motion-paused');
+    motionToggle.textContent = paused ? 'Play animation' : 'Pause animation';
+  });
+
+  // Contact form
+  const contactForm = document.getElementById('contact-form');
+  const formSuccess = document.getElementById('form-success');
+  const formError = document.getElementById('form-error');
+  const submitBtn = contactForm.querySelector('.form-submit');
+
+  // Bring the form back whenever a link to #availability is clicked
+  document.querySelectorAll('a[href="#availability"]').forEach(link => {
+    link.addEventListener('click', () => {
+      contactForm.hidden = false;
+      formSuccess.hidden = true;
+    });
+  });
+
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    formError.hidden = true;
+    try {
+      const res = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm) });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      contactForm.reset();
+      contactForm.hidden = true;
+      formSuccess.hidden = false;
+      formSuccess.focus();
+    } catch {
+      formError.hidden = false;
     }
-    updateCopyrightYear();
-
-    // Reset form state whenever any link to #availability is clicked
-    document.querySelectorAll('a[href="#availability"]').forEach(link => {
-      link.addEventListener('click', () => {
-        contactForm.hidden = false;
-        formSuccess.hidden = true;
-      });
-    });
-
-    // Email field — sanitisation and validation
-    const emailInput = document.getElementById('email');
-    const submitBtn = document.querySelector('.form-submit');
-    // Strip anything that cannot appear in a valid email address
-    const emailStripRe  = /[^a-zA-Z0-9._%+\-@]/g;
-    // RFC-5321-practical format check: local@domain.tld
-    const emailValidRe  = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
-
-    function sanitiseAndValidate() {
-      emailInput.value = emailInput.value.replace(emailStripRe, '');
-      submitBtn.disabled = !emailValidRe.test(emailInput.value);
-    }
-
-    emailInput.addEventListener('input', sanitiseAndValidate);
-    // Run after paste so the pasted content is available in .value
-    emailInput.addEventListener('paste', () => setTimeout(sanitiseAndValidate, 0));
-
-    // Contact form — AJAX submission
-    const contactForm = document.getElementById('contact-form');
-    const formSuccess = document.getElementById('form-success');
-    contactForm.addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = contactForm.querySelector('.form-submit');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: new FormData(contactForm)
-        });
-        const data = await res.json();
-        if (data.success) {
-          contactForm.reset();
-          submitBtn.disabled = true;
-          contactForm.hidden = true;
-          formSuccess.hidden = false;
-          setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50);
-        } else {
-          btn.disabled = false;
-          btn.textContent = 'Send';
-          alert('Something went wrong — please email andy@herron-newell.me directly.');
-        }
-      } catch {
-        btn.disabled = false;
-        btn.textContent = 'Send';
-        alert('Something went wrong — please email andy@herron-newell.me directly.');
-      }
-    });
-
-    // Sticky nav shadow
-    const nav = document.querySelector('.site-nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 60);
-    }, { passive: true });
-
-    // Hamburger
-    const hamburger = document.querySelector('.nav-hamburger');
-    const mobileMenu = document.querySelector('.mobile-nav-menu');
-    hamburger.addEventListener('click', () => {
-      const isOpen = hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open', isOpen);
-      hamburger.setAttribute('aria-expanded', String(isOpen));
-    });
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.addEventListener('click', e => {
-      if (!nav.contains(e.target) && !mobileMenu.contains(e.target)) {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    // Scroll-reveal
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => {
-      // If element is already in view on load (e.g. after anchor navigation), reveal immediately
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add('visible');
-      } else {
-        revealObserver.observe(el);
-      }
-    });
-
-    // Active nav link tracking
-    const sections = document.querySelectorAll('section[id], header[id], footer[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-          });
-        }
-      });
-    }, {
-      threshold: 0,
-      rootMargin: `-${getComputedStyle(document.documentElement).getPropertyValue('--nav-height').trim()} 0px -60% 0px`
-    });
-    sections.forEach(s => navObserver.observe(s));
-  </script>
-
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send';
+  });
+</script>
 </body>
 </html>
