@@ -607,10 +607,10 @@
           <p>Based in Berkhamsted, Hertfordshire. London: 35 minutes.</p>
         </div>
         <div class="avail-form">
-          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="0c1ed036-4031-4e45-893b-88e7b4118eea">
-        <input type="hidden" name="subject" value="New enquiry — herron-newell.me">
-        <input type="hidden" name="from_name" value="herron-newell.me contact form">
+          <form id="contact-form" action="https://forms.formward.eu/f/0965b88f-45f9-44b6-9cf1-9619729e542d" method="POST">
+            <input type="hidden" name="_subject" value="New enquiry — herron-newell.me">
+            <!-- Spam trap: people never see this, and it must stay empty -->
+            <div hidden><input type="text" name="_gotcha" aria-label="Leave this empty" tabindex="-1" autocomplete="off"></div>
             <label for="name">Name</label>
             <input type="text" id="name" name="name" required autocomplete="name">
             <label for="email">Email</label>
@@ -711,9 +711,9 @@
     submitBtn.textContent = 'Sending…';
     formError.hidden = true;
     try {
-      const res = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm) });
+      const res = await fetch(contactForm.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(contactForm) });
       const data = await res.json();
-      if (!data.success) throw new Error(data.message);
+      if (!res.ok || !data.ok) throw new Error(data.error);
       contactForm.reset();
       contactForm.hidden = true;
       formSuccess.hidden = false;
