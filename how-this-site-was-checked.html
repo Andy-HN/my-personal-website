@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How this site was checked | Andy Herron-Newell</title>
-  <meta name="description" content="An AI agent wrote the code for herron-newell.me. This is the record of the brief, the designs turned down, what was tested, what we caught and what went live.">
+  <meta name="description" content="An AI agent wrote the code for herron-newell.me. This is the record of who did what, the designs turned down, what was tested and what we caught.">
   <meta name="theme-color" content="#04302C">
   <link rel="canonical" href="https://herron-newell.me/how-this-site-was-checked.html">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://herron-newell.me/how-this-site-was-checked.html">
   <meta property="og:title" content="How this site was checked">
-  <meta property="og:description" content="An AI agent wrote the code for herron-newell.me. This is the record of the brief, the designs turned down, what was tested, what we caught and what went live.">
+  <meta property="og:description" content="An AI agent wrote the code for herron-newell.me. This is the record of who did what, the designs turned down, what was tested and what we caught.">
   <meta property="og:image" content="https://herron-newell.me/og-image.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <style>
@@ -71,11 +71,12 @@
     .designs img { display: block; width: 100%; height: auto; border-radius: 20px; }
     .designs .chosen img { box-shadow: 0 0 0 4px #E4F7EC, 0 0 0 10px #FF5A3C; }
     .designs strong { display: block; margin-top: 14px; }
-    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; max-width: 1100px; }
-    .split > div { padding: 26px 28px; border-radius: 32px; }
-    .split > div:nth-child(1) { background: #3DB8FF; } .split > div:nth-child(2) { background: #FFB100; }
-    .split h3 { margin: 0 0 10px; font: 800 26px/1.1 'Red Hat Display', system-ui, sans-serif; }
-    .split ul { margin: 0; }
+    .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; max-width: 1100px; margin: 18px 0; padding: 0; list-style: none; }
+    .roles li { margin: 0; padding: 22px 26px; border-radius: 28px; }
+    .roles strong { display: block; margin-bottom: 4px; font-size: 20px; line-height: 1.3; }
+    .me li { background: #FFB100; }
+    .claude li { background: #3DB8FF; }
+    .closing { margin: 48px 0 0; font: 700 clamp(22px, 2.4vw, 30px)/1.35 'Red Hat Display', system-ui, sans-serif; }
     .checks { max-width: 860px; margin: 18px 0; padding: 0; list-style: none; }
     .checks li { position: relative; margin: 0; padding: 14px 0 14px 52px; border-bottom: 2px solid #04302C; }
     .checks li::before { content: '✓'; content: '✓' / ''; position: absolute; left: 0; top: 13px; width: 34px; height: 34px; border-radius: 50%; background: #04302C; color: #E4F7EC; font-weight: 800; line-height: 34px; text-align: center; }
@@ -94,18 +95,34 @@
 <h1 class="wrap">How this site was checked</h1>
 <div class="stripes" aria-hidden="true"></div></header>
 <main class="wrap">
-<p class="lead">An AI agent wrote the code for this site. I set the brief, chose the design, checked the work and decided what went live. This is the record.</p>
+<p class="lead">I directed the work on this site and decided what went live. Claude, an AI agent, designed and coded it. This is the record of what each of us did, and how it was checked.</p>
 <dl class="facts">
-<div><dt>Coded by</dt><dd>Claude</dd></div>
-<div><dt>Approved by</dt><dd>Andy</dd></div>
+<div><dt>Directed and approved by</dt><dd>Andy</dd></div>
+<div><dt>Designed and coded by</dt><dd>Claude Opus&nbsp;5.6</dd></div>
 <div><dt>Designs considered</dt><dd>8</dd></div>
 <div><dt>Designs turned down</dt><dd>7</dd></div>
 </dl>
 <section>
 <h2>The brief</h2><p>Keep my words. Give the site a professional design that picks up on where web design is heading. Show me options before building anything.</p>
 </section>
+<section><h2>The decisions I made</h2>
+<ul class="roles me" role="list">
+<li><strong>I sent back the first four designs.</strong> They were “far too restrained”.</li>
+<li><strong>I put the next design in front of other people.</strong> They found the headline font hard to read, and ugly. They also suggested running the moving dots down the whole page and into the “shower heads” at the bottom. I had all of that done.</li>
+<li><strong>I stopped a release to check usability.</strong> This page was ready to publish. The check found unclear wording and controls that were hard to find, so those were fixed first.</li>
+<li><strong>I asked for accessibility testing beyond the automated checks.</strong> They had passed, but the manual review found real problems.</li>
+<li><strong>I got Wanda Health’s agreement in writing.</strong> The case study only went live after that.</li>
+</ul></section>
+<section><h2>What Claude did</h2>
+<ul class="roles claude" role="list">
+<li><strong>Built it.</strong> Claude drew eight designs, wrote the code and the tests, and published each release after I approved it.</li>
+<li><strong>Questioned my wording.</strong> It found that a £4.5M claim was worded two different ways, and that one sentence could put off anyone hiring a permanent CTO.</li>
+<li><strong>Suggested things I hadn’t asked for.</strong> This page was its idea.</li>
+<li><strong>Stopped and asked.</strong> It held back the case study until I confirmed that Wanda Health had agreed in writing.</li>
+<li><strong>Got things wrong.</strong> It made mistakes with a supplier, a cost and some button outlines. They’re listed below.</li>
+</ul><p>Claude Opus 5.6 did this work, apart from the first four designs, which came from a different Claude model.</p></section>
 <section>
-<h2>How I chose the design</h2><p>The first four designs were light editorial and dark technical layouts. I sent them all back as “far too restrained” and asked for more invention and colour. These four came next.</p>
+<h2>How I chose the design</h2><p>The first four designs were light editorial and dark technical layouts. I asked for more invention and colour, and these four came next.</p>
 <ul class="designs" role="list">
 <li class=""><img src="images/design-building-blocks.jpg" loading="lazy" width="720" height="450" alt="Design E: Building blocks"><strong>E: Building blocks</strong>Turned down.</li>
 <li class=""><img src="images/design-overprint.jpg" loading="lazy" width="720" height="450" alt="Design F: Overprint"><strong>F: Overprint</strong>Turned down.</li>
@@ -114,59 +131,31 @@
 </ul>
 </section>
 <section>
-<h2>Who did what</h2>
-<div class="split">
-<div><h3>The agent</h3>
-<ul>
-<li>Drew the designs</li>
-<li>Wrote the code</li>
-<li>Drafted the privacy notice and case study from my facts</li>
-<li>Ran the tests</li>
-<li>Published each release after I approved it</li>
-</ul></div>
-<div><h3>Me</h3>
-<ul>
-<li>Wrote the original words</li>
-<li>Set the brief and supplied the facts</li>
-<li>Chose the design and asked for changes</li>
-<li>Tested it, and asked other people to</li>
-<li>Decided what went live</li>
-</ul></div></div>
-</section>
-<section>
-<h2>Who wrote the words</h2><p>I wrote the original copy. My wife and colleagues from my professional network reviewed it, and GPT-6.3 Astra, OpenAI’s model, did a final review.</p>
+<h2>Who wrote the words</h2><p>I wrote the original copy. My wife and colleagues from my professional network reviewed it, and GPT-6.3 Astra, OpenAI’s model, did a final review. Claude drafted the privacy notice and the case study from my facts, and I approved both.</p>
 </section>
 <section>
 <h2>What was tested</h2>
 <ul class="checks" role="list">
-<li><strong>The layout holds from small phones to wide desktops</strong><span>Agent, at 320, 390, 1280 and 1920 pixels wide</span></li>
-<li><strong>The form refuses missing details and bad email addresses, and keeps the message if sending fails</strong><span>Agent, using a stand-in for the form service</span></li>
+<li><strong>The layout holds from small phones to wide desktops</strong><span>Claude, at 320, 390, 1280 and 1920 pixels wide</span></li>
+<li><strong>The form refuses missing details and bad email addresses, and keeps the message if sending fails</strong><span>Claude, using a stand-in for the form service</span></li>
 <li><strong>A real message sent through the form arrives</strong><span>Me</span></li>
 <li><strong>The redesign works on real devices</strong><span>Me and other testers, on an iPhone, several Android phones, macOS 27 in Safari and Chrome, and Windows 11 in Chrome</span></li>
 <li><strong>Other people have used it and given feedback</strong><span>My wife and people from my professional network</span></li>
-<li><strong>Visitors can pause the movement, and it stays still if their device asks for less motion</strong><span>Agent</span></li>
-<li><strong>It works without a mouse, at 400% zoom and with wider text spacing</strong><span>Agent, using automated checks and a manual review of all four pages</span></li>
+<li><strong>Visitors can pause the movement, and it stays still if their device asks for less motion</strong><span>Claude</span></li>
+<li><strong>It works without a mouse, at 400% zoom and with wider text spacing</strong><span>Claude, using automated checks and a manual review of all four pages</span></li>
 <li><strong>It works with VoiceOver, the iPhone’s screen reader</strong><span>Me, in about 20 minutes of testing. I don’t use a screen reader day to day.</span></li>
 <li><strong>It works in high-contrast mode</strong><span>Tested on Windows 11</span></li>
-<li><strong>The live pages match the approved version exactly</strong><span>Agent, by comparing file fingerprints after release</span></li>
-</ul>
-</section>
-<section>
-<h2>What testers changed</h2>
-<ul>
-<li><strong>The headline font.</strong> Everyone found the first one hard to read, and ugly. I had it replaced.</li>
-<li><strong>The moving dots.</strong> They suggested running the animation all the way down the page.</li>
-<li><strong>The ending.</strong> They wanted the dots to flow into the “shower heads” at the bottom. Now they do.</li>
+<li><strong>The live pages match the approved version exactly</strong><span>Claude, by comparing file fingerprints after release</span></li>
 </ul>
 </section>
 <section class="caught">
 <h2>What we caught</h2>
 <ul>
 <li><strong>An overstated word.</strong> The site said the 10x work was audited. The company’s data scientists had confirmed it, but nobody independent had audited it, so I changed the wording.</li>
-<li><strong>A missing outline.</strong> The automated accessibility checks passed. A manual review then found buttons with no visible outline for people using a keyboard. The agent fixed them.</li>
-<li><strong>A wrong link.</strong> The agent noticed that one article link seemed to lead to a different article. I supplied the right one.</li>
-<li><strong>A wrong fact.</strong> The agent listed a US form provider as European. It corrected that before I chose one.</li>
-<li><strong>A wrong assumption.</strong> The agent read the AI cost in my case study as covering the whole team. It was per person. I caught that one.</li>
+<li><strong>A missing outline.</strong> The automated accessibility checks passed. Claude’s manual review then found that some buttons it had built showed no visible outline to people using a keyboard. It fixed them.</li>
+<li><strong>A wrong link.</strong> Claude noticed that one article link seemed to lead to a different article. I supplied the right one.</li>
+<li><strong>A wrong fact.</strong> Claude listed a US form provider as European. It corrected that before I chose one.</li>
+<li><strong>A wrong assumption.</strong> Claude read the AI cost in my case study as covering the whole team. It was per person. I caught that one.</li>
 </ul>
 </section>
 <section>
@@ -194,9 +183,11 @@
 <li>This record</li>
 <li>Clearer wording, quick links to each service and easier motion controls</li>
 <li>Accessibility review and fixes, then VoiceOver and high-contrast tests</li>
+<li>Clearer account of who did what</li>
 </ul></li>
 </ul><p>The code and its full history are <a href="https://github.com/Andy-HN/my-personal-website">public on GitHub</a>.</p>
 </section>
+<p class="closing">This is how I run a team that uses AI agents: a clear brief, evidence at each step, and a person who is accountable for the decision to release.</p>
 <p><a class="cta" href="./#availability">Talk to me about your team</a></p>
 </main>
 <footer><p class="wrap"><a href="./">Back to herron-newell.me</a></p></footer>
