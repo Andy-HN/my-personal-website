@@ -84,17 +84,17 @@
     .site-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; font-weight: 600; }
     .site-name { font-size: 18px; font-weight: 700; }
     .nav-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
-    .nav-links a { padding: 10px 0; }
+    .nav-links a { padding: 11px 0; }
 
     /* Hero */
     .hero h1 { margin: 0; padding-top: clamp(28px, 4vw, 64px); font-size: clamp(46px, 8.3vw, 160px); line-height: 1; }
     .hero-subtitle { margin: 0 0 28px; max-width: 800px; font-size: clamp(21px, 2.1vw, 32px); line-height: 1.4; }
-    .checked { margin: 0 0 22px; }
-    .checked a { display: inline-flex; align-items: center; gap: 12px; padding: 4px 0; font-size: 18px; font-weight: 700; }
+    .hero-extras { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; margin-top: 24px; }
+    .checked { display: inline-flex; align-items: center; gap: 12px; padding: 4px 0; font-size: 18px; font-weight: 700; }
     .checked span { display: grid; place-items: center; width: 30px; height: 44px; border-radius: 15px; background: var(--mint); color: var(--ink); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn { display: inline-block; padding: 16px 28px; border-radius: 99px; font-size: 18px; font-weight: 700; text-decoration: none; }
-    .btn--solid { background: var(--marigold); color: var(--ink); }
+    .btn--solid { border: 3px solid var(--marigold); background: var(--marigold); color: var(--ink); }
     .btn--outline { border: 3px solid var(--pink); color: var(--pink); }
     .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 44px 28px; margin-top: 72px; }
     .metric-value { display: block; font-size: clamp(60px, 7.4vw, 136px); line-height: 1; white-space: nowrap; }
@@ -295,11 +295,14 @@
   <section class="band band--dark band--intro" aria-label="Introduction">
     <div class="run run--right" aria-hidden="true"><i data-lane="4"></i><i data-lane="3"></i><i data-lane="2"></i><i data-lane="1"></i><i data-lane="0"></i></div>
     <div class="inner inner--right">
-      <p class="checked"><a href="how-this-site-was-checked.html"><span aria-hidden="true">✓</span>See how this site was checked</a></p>
       <p class="hero-subtitle">I build and lead product and engineering teams that use AI agents to deliver software. I help teams make that transition in practice, from how product managers specify a feature to how engineers direct the agents, verify the implementation and decide what ships. I bring 25 years of experience across clinical trials, telehealth, digital health and medical device software.</p>
       <div class="hero-ctas">
         <a class="btn btn--solid" href="#services">Ways to work together</a>
         <a class="btn btn--outline" href="#availability">Get in touch</a>
+      </div>
+      <div class="hero-extras">
+        <a class="checked" href="how-this-site-was-checked.html"><span aria-hidden="true">✓</span>See how this site was checked</a>
+        <button type="button" class="motion-toggle">Pause animation</button>
       </div>
       <div class="metrics">
         <div class="metric"><span class="metric-value">30x</span><span class="metric-label">Pandemic scale achieved without platform failure</span></div>
@@ -623,7 +626,7 @@
             <input type="text" id="name" name="name" required autocomplete="name">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" required autocomplete="email" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="Enter a full email address, such as name@example.com">
-            <label for="organisation">Organisation</label>
+            <label for="organisation">Organisation (optional)</label>
             <input type="text" id="organisation" name="organisation" autocomplete="organization">
             <label for="message">What you are working on</label>
             <textarea id="message" name="message" rows="4" required></textarea>
@@ -652,7 +655,7 @@
       <a href="privacy.html">Privacy</a>
     </nav>
     <p>&copy; <span id="copyright-year">2026</span> Andy Herron&#8209;Newell</p>
-    <button type="button" id="motion-toggle" class="motion-toggle">Pause animation</button>
+    <button type="button" class="motion-toggle">Pause animation</button>
   </div>
 </footer>
 
@@ -693,11 +696,12 @@
   alignDots();
   new ResizeObserver(alignDots).observe(document.getElementById('main'));
 
-  const motionToggle = document.getElementById('motion-toggle');
-  motionToggle.addEventListener('click', () => {
+  // Two pause buttons, one near the top and one in the footer, kept in step
+  const motionToggles = document.querySelectorAll('.motion-toggle');
+  motionToggles.forEach(button => button.addEventListener('click', () => {
     const paused = document.body.classList.toggle('motion-paused');
-    motionToggle.textContent = paused ? 'Play animation' : 'Pause animation';
-  });
+    motionToggles.forEach(b => { b.textContent = paused ? 'Play animation' : 'Pause animation'; });
+  }));
 
   // Contact form
   const contactForm = document.getElementById('contact-form');
