@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How this site was checked | Andy Herron-Newell</title>
+  <meta name="description" content="An AI agent wrote the code for herron-newell.me. This is the record of the brief, the designs turned down, what was tested, what we caught and what went live.">
+  <meta name="theme-color" content="#04302C">
+  <link rel="canonical" href="https://herron-newell.me/how-this-site-was-checked.html">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://herron-newell.me/how-this-site-was-checked.html">
+  <meta property="og:title" content="How this site was checked">
+  <meta property="og:description" content="An AI agent wrote the code for herron-newell.me. This is the record of the brief, the designs turned down, what was tested, what we caught and what went live.">
+  <meta property="og:image" content="https://herron-newell.me/og-image.png?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    @font-face { font-family: 'Red Hat Display'; src: url(fonts/red-hat-display.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+    @font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E4F7EC; color: #04302C; font: 400 18px/1.6 Figtree, system-ui, sans-serif; overflow-wrap: break-word; }
+    a { color: inherit; }
+    a:hover { opacity: 0.75; }
+    a:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+    .wrap { padding-inline: clamp(20px, 5vw, 96px); }
+    header, footer { background: #04302C; color: #E4F7EC; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; font-size: 17px; font-weight: 600; }
+    .top a { padding: 10px 0; }
+    .top a:first-child { font-size: 18px; font-weight: 700; text-decoration: none; }
+    h1, h2 { font-family: 'Red Hat Display', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; }
+    h1 { margin: 0; padding-block: clamp(28px, 4vw, 64px); font-size: clamp(46px, 8.3vw, 120px); }
+    .stripes { height: 55px; background: linear-gradient(#FF5A3C 0 9px, #04302C 9px 11px, #FFB100 11px 20px, #04302C 20px 22px, #FF93C9 22px 31px, #04302C 31px 33px, #3DB8FF 33px 42px, #04302C 42px 44px, #B99BFF 44px 53px, #04302C 53px); }
+    main { padding-block: 40px 72px; }
+    main > * { max-width: 720px; }
+    h2 { margin: 40px 0 10px; font-size: clamp(26px, 2.6vw, 34px); }
+    p { margin: 0 0 14px; }
+    ul { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .lead { font-size: clamp(21px, 2.1vw, 28px); line-height: 1.4; }
+    .hours { max-width: 900px; margin: 36px 0 12px; padding: clamp(24px, 4vw, 44px); border-radius: clamp(28px, 4vw, 48px); background: #04302C; color: #E4F7EC; }
+    .hours p { margin: 0 0 8px; font-weight: 700; }
+    .bar { height: clamp(26px, 4vw, 44px); margin-bottom: 24px; border-radius: 99px; background: #FF93C9; }
+    .bar--tenth { width: 10%; background: #FFB100; }
+    .hours .hours-note { margin: 0; font-size: 16px; font-weight: 400; }
+    .cards { display: grid; gap: 14px; max-width: 900px; padding: 0; list-style: none; }
+    .cards li { margin: 0; padding: 22px 26px; border-radius: 28px; }
+    .cards li:nth-child(1) { background: #FF93C9; }
+    .cards li:nth-child(2) { background: #FFB100; }
+    .cards li:nth-child(3) { background: #3DB8FF; }
+    table { width: 100%; margin: 20px 0; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
+    th, td { padding: 12px 12px 12px 0; border-bottom: 2px solid #04302C; text-align: left; vertical-align: top; }
+    tbody th { width: 44%; font-weight: 500; }
+    @media (max-width: 480px) { table { font-size: 15px; } th, td { padding-right: 8px; } tbody th { width: 38%; } }
+    .cta { display: inline-block; margin-top: 28px; padding: 16px 28px; border-radius: 99px; background: #04302C; color: #E4F7EC; font-weight: 700; text-decoration: none; }
+    footer p { margin: 0; padding-block: 28px; }
+
+    main > section { max-width: none; }
+    main > section > h2, main > section > p { max-width: 720px; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 28px; max-width: 1100px; margin: 32px 0 0; padding: clamp(24px, 4vw, 44px); border-radius: clamp(28px, 4vw, 48px); background: #04302C; color: #E4F7EC; }
+    .facts dt { font-size: 16px; }
+    .facts dd { margin: 0; font: 800 clamp(28px, 3vw, 42px)/1.1 'Red Hat Display', system-ui, sans-serif; }
+    .facts div:nth-child(1) dd { color: #FF93C9; } .facts div:nth-child(2) dd { color: #FFB100; } .facts div:nth-child(3) dd { color: #3DB8FF; } .facts div:nth-child(4) dd { color: #B99BFF; }
+    .designs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 28px; max-width: 1000px; margin: 22px 0; padding: 0; list-style: none; }
+    .designs img { display: block; width: 100%; height: auto; border-radius: 20px; }
+    .designs .chosen img { box-shadow: 0 0 0 4px #E4F7EC, 0 0 0 10px #FF5A3C; }
+    .designs strong { display: block; margin-top: 14px; }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; max-width: 1100px; }
+    .split > div { padding: 26px 28px; border-radius: 32px; }
+    .split > div:nth-child(1) { background: #3DB8FF; } .split > div:nth-child(2) { background: #FFB100; }
+    .split h3 { margin: 0 0 10px; font: 800 26px/1.1 'Red Hat Display', system-ui, sans-serif; }
+    .split ul { margin: 0; }
+    .checks { max-width: 860px; margin: 18px 0; padding: 0; list-style: none; }
+    .checks li { position: relative; margin: 0; padding: 14px 0 14px 52px; border-bottom: 2px solid #04302C; }
+    .checks li::before { content: '✓'; position: absolute; left: 0; top: 13px; width: 34px; height: 34px; border-radius: 50%; background: #04302C; color: #E4F7EC; font-weight: 800; line-height: 34px; text-align: center; }
+    .checks.open li::before { content: '?'; background: #FF5A3C; color: #04302C; }
+    .checks span { display: block; font-size: 16px; }
+    .caught { padding: clamp(24px, 4vw, 44px); max-width: 1100px !important; border-radius: clamp(28px, 4vw, 48px); background: #FF93C9; margin-top: 48px; }
+    .caught h2 { margin-top: 0; }
+    .log { max-width: 860px; margin: 24px 0; padding: 0; list-style: none; border-left: 12px solid #FF5A3C; }
+    .log li { margin: 0; padding: 4px 0 20px 26px; }
+    .log li li { padding: 0 0 6px; }
+    .log time { display: block; font-size: 16px; font-weight: 700; }
+  </style>
+</head>
+<body>
+<header><nav class="top wrap" aria-label="Main"><a href="./">Andy Herron&#8209;Newell</a><a href="./">Back to the site</a></nav>
+<h1 class="wrap">How this site was checked</h1>
+<div class="stripes" aria-hidden="true"></div></header>
+<main class="wrap">
+<p class="lead">An AI agent wrote the code for this site. I set the brief, chose the design, checked the work and decided what went live. This is the record.</p>
+<dl class="facts">
+<div><dt>Coded by</dt><dd>Claude</dd></div>
+<div><dt>Approved by</dt><dd>Andy</dd></div>
+<div><dt>Designs considered</dt><dd>8</dd></div>
+<div><dt>Designs turned down</dt><dd>7</dd></div>
+</dl>
+<section>
+<h2>The brief</h2><p>Keep my words. Give the site a professional design that picks up on where web design is heading. Show me options before building anything.</p>
+</section>
+<section>
+<h2>How I chose the design</h2><p>The first four designs were light editorial and dark technical layouts. I sent them all back as “far too restrained” and asked for more invention and colour. These four came next.</p>
+<ul class="designs">
+<li class=""><img src="images/design-building-blocks.jpg" loading="lazy" width="720" height="450" alt="Design E: Building blocks"><strong>E: Building blocks</strong>Turned down.</li>
+<li class=""><img src="images/design-overprint.jpg" loading="lazy" width="720" height="450" alt="Design F: Overprint"><strong>F: Overprint</strong>Turned down.</li>
+<li class="chosen"><img src="images/design-ribbons.jpg" loading="lazy" width="720" height="450" alt="Design G: Ribbons"><strong>G: Ribbons</strong>Chosen. Loose strands pass one checkpoint and leave in order.</li>
+<li class=""><img src="images/design-living-proof.jpg" loading="lazy" width="720" height="450" alt="Design H: Living proof"><strong>H: Living proof</strong>Turned down.</li>
+</ul>
+</section>
+<section>
+<h2>Who did what</h2>
+<div class="split">
+<div><h3>The agent</h3>
+<ul>
+<li>Drew the designs</li>
+<li>Wrote the code</li>
+<li>Drafted the privacy notice and case study from my facts</li>
+<li>Ran the tests</li>
+<li>Published each release after I approved it</li>
+</ul></div>
+<div><h3>Me</h3>
+<ul>
+<li>Wrote the original words</li>
+<li>Set the brief and supplied the facts</li>
+<li>Chose the design and asked for changes</li>
+<li>Tested it, and asked other people to</li>
+<li>Decided what went live</li>
+</ul></div></div>
+</section>
+<section>
+<h2>Who wrote the words</h2><p>I wrote the original copy. My wife and colleagues from my professional network reviewed it, and GPT-6.3 Astra, OpenAI’s model, did a final review.</p>
+</section>
+<section>
+<h2>What was tested</h2>
+<ul class="checks">
+<li><strong>The layout holds from small phones to wide desktops</strong><span>Agent, at 320, 390, 1280 and 1920 pixels wide</span></li>
+<li><strong>The form refuses missing details and bad email addresses, and keeps the message if sending fails</strong><span>Agent, using a stand-in for the form service</span></li>
+<li><strong>A real message sent through the form arrives</strong><span>Me</span></li>
+<li><strong>The redesign works on real devices</strong><span>Me and other testers, on an iPhone, several Android phones, macOS 27 in Safari and Chrome, and Windows 11 in Chrome</span></li>
+<li><strong>Other people have used it and given feedback</strong><span>My wife and people from my professional network</span></li>
+<li><strong>Visitors can pause the movement, and it stays still if their device asks for less motion</strong><span>Agent</span></li>
+<li><strong>The live pages match the approved version exactly</strong><span>Agent, by comparing file fingerprints after release</span></li>
+</ul>
+</section>
+<section>
+<h2>What testers changed</h2>
+<ul>
+<li><strong>The headline font.</strong> Everyone found the first one hard to read, and ugly. I had it replaced.</li>
+<li><strong>The moving dots.</strong> They suggested running the animation all the way down the page.</li>
+<li><strong>The ending.</strong> They wanted the dots to flow into the “shower heads” at the bottom. Now they do.</li>
+</ul>
+</section>
+<section class="caught">
+<h2>What we caught</h2>
+<ul>
+<li><strong>An overstated word.</strong> The site said the 10x work was audited. The company’s data scientists had confirmed it, but nobody independent had audited it, so I changed the wording.</li>
+<li><strong>A wrong link.</strong> The agent noticed that one article link seemed to lead to a different article. I supplied the right one.</li>
+<li><strong>A wrong fact.</strong> The agent listed a US form provider as European. It corrected that before I chose one.</li>
+<li><strong>A wrong assumption.</strong> The agent read the AI cost in my case study as covering the whole team. It was per person. I caught that one.</li>
+</ul>
+</section>
+<section>
+<h2>What hasn’t been tested</h2>
+<ul class="checks open">
+<li><strong>Accessibility</strong><span>No specialist or screen reader user has reviewed it.</span></li>
+</ul>
+</section>
+<section>
+<h2>Release log</h2>
+<ul class="log">
+<li><time>30 December 2026</time>
+<ul>
+<li>Redesign went live</li>
+<li>New sharing image</li>
+<li>Article link corrected, then its heading and summary</li>
+<li>Privacy notice added, fonts moved onto the site</li>
+<li>Contact form moved to a provider that stores data in Sweden</li>
+<li>Anonymous visitor statistics, tab icon and sitemap</li>
+</ul></li>
+<li><time>31 December 2026</time>
+<ul>
+<li>Clearer wording on how the 10x figure was checked</li>
+<li>AI factory case study</li>
+<li>This record</li>
+</ul></li>
+</ul><p>The code and its full history are <a href="https://github.com/Andy-HN/my-personal-website">public on GitHub</a>.</p>
+</section>
+<p><a class="cta" href="./#availability">Talk to me about your team</a></p>
+</main>
+<footer><p class="wrap"><a href="./">Back to herron-newell.me</a></p></footer>
+<script src="stats.js"></script>
+</body>
+</html>

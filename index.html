@@ -89,6 +89,9 @@
     /* Hero */
     .hero h1 { margin: 0; padding-top: clamp(28px, 4vw, 64px); font-size: clamp(46px, 8.3vw, 160px); line-height: 1; }
     .hero-subtitle { margin: 0 0 28px; max-width: 800px; font-size: clamp(21px, 2.1vw, 32px); line-height: 1.4; }
+    .checked { margin: 0 0 22px; }
+    .checked a { display: inline-flex; align-items: center; gap: 12px; padding: 4px 0; font-size: 18px; font-weight: 700; }
+    .checked span { display: grid; place-items: center; width: 30px; height: 44px; border-radius: 15px; background: var(--mint); color: var(--ink); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn { display: inline-block; padding: 16px 28px; border-radius: 99px; font-size: 18px; font-weight: 700; text-decoration: none; }
     .btn--solid { background: var(--marigold); color: var(--ink); }
@@ -292,6 +295,7 @@
   <section class="band band--dark band--intro" aria-label="Introduction">
     <div class="run run--right" aria-hidden="true"><i data-lane="4"></i><i data-lane="3"></i><i data-lane="2"></i><i data-lane="1"></i><i data-lane="0"></i></div>
     <div class="inner inner--right">
+      <p class="checked"><a href="how-this-site-was-checked.html"><span aria-hidden="true">✓</span>See how this site was checked</a></p>
       <p class="hero-subtitle">I build and lead product and engineering teams that use AI agents to deliver software. I help teams make that transition in practice, from how product managers specify a feature to how engineers direct the agents, verify the implementation and decide what ships. I bring 25 years of experience across clinical trials, telehealth, digital health and medical device software.</p>
       <div class="hero-ctas">
         <a class="btn btn--solid" href="#services">Ways to work together</a>
