@@ -74,6 +74,9 @@
     a { color: inherit; }
     a:hover { opacity: 0.75; }
     a:focus-visible, button:focus-visible, summary:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+    /* These sit on a darker or lighter colour than their own text, so currentColor would vanish */
+    .skip-link:focus-visible, .btn--solid:focus-visible, .service-links a:focus-visible { outline-color: var(--mint); }
+    .form-submit:focus-visible { outline-color: var(--ink); }
     [hidden] { display: none !important; }
     .wrap { padding-inline: var(--gutter); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -182,10 +185,11 @@
     .contact-details { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 20px; font-weight: 700; }
     .contact-details a { padding: 8px 0; }
     .avail-form label { display: block; margin-bottom: 6px; font-weight: 700; }
-    .avail-form input, .avail-form textarea { display: block; width: 100%; margin-bottom: 16px; padding: 14px; border: 2px solid transparent; border-radius: 18px; background: #fff; color: var(--ink); font: inherit; }
-    .avail-form input:focus, .avail-form textarea:focus { border-color: var(--ink); outline: 3px solid var(--ink); outline-offset: 2px; }
+    .avail-form input, .avail-form textarea { display: block; width: 100%; margin-bottom: 16px; padding: 14px; border: 2px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); font: inherit; }
+    .avail-form input:focus, .avail-form textarea:focus { outline: 3px solid var(--ink); outline-offset: 2px; }
     .form-submit { padding: 16px 40px; border: 0; border-radius: 99px; background: var(--ink); color: var(--mint); font: 700 18px/1.55 Figtree, system-ui, sans-serif; cursor: pointer; }
     .form-submit:disabled { opacity: 0.7; cursor: default; }
+    .avail-form .field-error { margin: -8px 0 16px; font-weight: 700; }
     .form-privacy { margin: 0 0 16px; }
     .form-error { margin: 16px 0 0; font-weight: 700; }
     .form-success { padding: 32px; border-radius: 28px; background: var(--ink); color: var(--mint); font-size: 18px; outline: none; }
@@ -369,7 +373,7 @@
     <div class="inner inner--right">
       <h2>Five ways to work together</h2>
       <p class="section-intro">I’m open to joining a business full time, stepping in as interim CTO, or working with founders, boards and investors on a specific technology decision.</p>
-      <ul class="service-links" aria-label="Jump to a service">
+      <ul class="service-links" role="list" aria-label="Jump to a service">
         <li><a href="#permanent">Permanent technology leadership</a></li>
         <li><a href="#interim">Interim CTO</a></li>
         <li><a href="#due-diligence">Technology due diligence</a></li>
@@ -385,7 +389,7 @@
           <summary><span class="plus" aria-hidden="true">+</span>Full details<span class="sr-only">: Permanent technology leadership</span></summary>
           <p>The work starts with people and responsibilities. Product managers need to describe the outcome clearly enough for engineers and agents to work from it. Engineers need to decide which work to delegate, set the architectural boundaries and verify what comes back. As a permanent leader, I want to own those changes over time, including hiring, developing the team and seeing how its decisions hold up as the product grows.</p>
           <p>My deepest experience is in HealthTech and clinical trials. I’m also interested in other regulated sectors and PE- or VC-backed businesses where this transition matters to the product and its customers.</p>
-          <p><a class="service-cta" href="#availability">Discuss a permanent leadership role →</a></p>
+          <p><a class="service-cta" href="#availability">Discuss a permanent leadership role<span aria-hidden="true"> →</span></a></p>
         </details>
       </article>
       <article class="service-card" id="interim">
@@ -408,7 +412,7 @@
           <h4>What you will have at 90 days</h4>
           <p>A technology organisation that operates with more clarity, an AI programme that is moving toward production rather than pilot, and a board pack that reflects a function under control.</p>
           <p class="service-pricing">Pricing: on request.</p>
-          <p><a class="service-cta" href="#availability">Get in touch about an interim engagement →</a></p>
+          <p><a class="service-cta" href="#availability">Get in touch about an interim engagement<span aria-hidden="true"> →</span></a></p>
         </details>
       </article>
       <article class="service-card" id="due-diligence">
@@ -431,7 +435,7 @@
           <h4>What you will have at the end</h4>
           <p>A document you can put in front of your investment committee, your board, or your acquirer. The kind of assessment that gives senior stakeholders confidence rather than questions.</p>
           <p class="service-pricing">Pricing: on request. Scoped per engagement.</p>
-          <p><a class="service-cta" href="#availability">Get in touch about due diligence →</a></p>
+          <p><a class="service-cta" href="#availability">Get in touch about due diligence<span aria-hidden="true"> →</span></a></p>
         </details>
       </article>
       <article class="service-card" id="governance">
@@ -454,7 +458,7 @@
           <h4>What you will have at the end</h4>
           <p>A governance framework you can implement, a clear certification readiness position, and a regulator-ready evidence trail for the AI systems currently in production.</p>
           <p class="service-pricing">Pricing: fixed fee. On request.</p>
-          <p><a class="service-cta" href="#availability">Get in touch about an AI governance sprint →</a></p>
+          <p><a class="service-cta" href="#availability">Get in touch about an AI governance sprint<span aria-hidden="true"> →</span></a></p>
         </details>
       </article>
       <article class="service-card" id="advisory">
@@ -474,7 +478,7 @@
           <h4>Who it is for</h4>
           <p>Series B and later founders who have a CTO or senior engineer but want an independent perspective at board level. PE operating partners who want ongoing technical oversight of portfolio companies. Boards where regulated technology and AI governance decisions need a credible non-executive voice.</p>
           <p class="service-pricing">Pricing: monthly retainer. On request. By referral or application.</p>
-          <p><a class="service-cta" href="#availability">Apply for board advisory →</a></p>
+          <p><a class="service-cta" href="#availability">Apply for board advisory<span aria-hidden="true"> →</span></a></p>
         </details>
       </article>
     </div>
@@ -510,7 +514,7 @@
         </div>
       </div>
       <h3 class="credentials-label">Regulated sector credentials</h3>
-      <ul class="credentials">
+      <ul class="credentials" role="list">
         <li>FDA 21 CFR Part 11 and Part 50/56</li>
         <li>GCP / ICH E6</li>
         <li>EMA CTR</li>
@@ -553,19 +557,19 @@
       <a class="article" href="https://www.linkedin.com/pulse/hands-on-cto-age-agentic-development-andy-herron-newell-sqnxe" target="_blank" rel="noopener">
         <h3>The hands-on CTO in the age of agentic development</h3>
         <span class="article-blurb">How Codex, Claude Code, and AI-native workflows have changed the way I operate.</span>
-        <span class="article-link">Read on LinkedIn →</span>
+        <span class="article-link">Read on LinkedIn<span aria-hidden="true"> →</span></span><span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a class="article" href="https://www.linkedin.com/pulse/agentic-ai-operating-model-shift-tool-rollout-andy-herron-newell-bul3e" target="_blank" rel="noopener">
         <h3>Agentic AI is an operating model shift, not a tool rollout</h3>
         <span class="article-blurb">Why adopting AI agents means changing how product and engineering teams specify, build and verify software.</span>
-        <span class="article-link">Read on LinkedIn →</span>
+        <span class="article-link">Read on LinkedIn<span aria-hidden="true"> →</span></span><span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a class="article" href="https://www.linkedin.com/pulse/most-digital-health-ctos-have-never-had-clinical-andy-herron-newell-yipwe" target="_blank" rel="noopener">
         <h3>CQC regulation: what most digital health CTOs never face</h3>
         <span class="article-blurb">Most digital health CTOs will never be CQC regulated. I was. Here is what that actually involves.</span>
-        <span class="article-link">Read on LinkedIn →</span>
+        <span class="article-link">Read on LinkedIn<span aria-hidden="true"> →</span></span><span class="sr-only"> (opens in a new tab)</span>
       </a>
-      <p><a class="writing-all" href="https://www.linkedin.com/in/andyherron/recent-activity/articles/" target="_blank" rel="noopener">All writing on LinkedIn →</a></p>
+      <p><a class="writing-all" href="https://www.linkedin.com/in/andyherron/recent-activity/articles/" target="_blank" rel="noopener">All writing on LinkedIn<span aria-hidden="true"> →</span><span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
   </section>
 
@@ -629,7 +633,7 @@
           <p><strong>The right way to start:</strong> Tell me what you are working on and what the specific challenge is. I respond personally. If there is a fit, we will take it from there quickly.</p>
           <p class="contact-details">
           <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a>
-          <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
           </p>
           <p>Based in Berkhamsted, Hertfordshire. London: 35 minutes.</p>
         </div>
@@ -666,7 +670,7 @@
     <p class="footer-name">Andy Herron&#8209;Newell</p>
     <p>CTO | Agentic AI Engineering | AI Governance &amp; Due Diligence</p>
     <nav class="footer-links" aria-label="Footer links">
-      <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/andyherron" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
       <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a>
       <a href="privacy.html">Privacy</a>
     </nav>
@@ -733,8 +737,34 @@
     });
   });
 
+  // Say what is wrong beside each field, in text that stays put. Without this script the browser's own messages show.
+  contactForm.noValidate = true;
+  const messages = { name: 'Enter your name.', email: 'Enter a full email address, such as name@example.com.', message: 'Tell me what you are working on.' };
+  function checkField(field) {
+    const id = field.id + '-error';
+    let note = document.getElementById(id);
+    if (field.validity.valid) {
+      note?.remove();
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    } else if (!note) {
+      note = document.createElement('p');
+      note.id = id;
+      note.className = 'field-error';
+      note.textContent = messages[field.id];
+      field.after(note);
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', id);
+    }
+    return field.validity.valid;
+  }
+  const required = [...contactForm.querySelectorAll('[required]')];
+  required.forEach(field => field.addEventListener('input', () => { if (field.hasAttribute('aria-invalid')) checkField(field); }));
+
   contactForm.addEventListener('submit', async e => {
     e.preventDefault();
+    const wrong = required.filter(field => !checkField(field));
+    if (wrong.length) { wrong[0].focus(); return; }
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
     formError.hidden = true;
@@ -752,6 +782,7 @@
     }
     submitBtn.disabled = false;
     submitBtn.textContent = 'Send';
+    if (!formError.hidden) submitBtn.focus(); // disabling the button dropped the keyboard position
   });
 </script>
 <script src="stats.js"></script>

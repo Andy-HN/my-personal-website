@@ -26,6 +26,7 @@
     body { margin: 0; background: #E4F7EC; color: #04302C; font: 400 18px/1.6 Figtree, system-ui, sans-serif; overflow-wrap: break-word; }
     a { color: inherit; }
     a:hover { opacity: 0.75; }
+    .cta:focus-visible { outline-color: #04302C !important; }
     a:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
     .wrap { padding-inline: clamp(20px, 5vw, 96px); }
     header, footer { background: #04302C; color: #E4F7EC; }
@@ -47,6 +48,8 @@
     .bar { height: clamp(26px, 4vw, 44px); margin-bottom: 24px; border-radius: 99px; background: #FF93C9; }
     .bar--tenth { width: 10%; background: #FFB100; }
     .hours .hours-note { margin: 0; font-size: 16px; font-weight: 400; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .bar { forced-color-adjust: none; }
     .cards { display: grid; gap: 14px; max-width: 900px; padding: 0; list-style: none; }
     .cards li { margin: 0; padding: 22px 26px; border-radius: 28px; }
     .cards li:nth-child(1) { background: #FF93C9; }
@@ -74,9 +77,9 @@
   <p class="lead">At Wanda Health, a team of six rebuilt about 160 features of an existing healthcare platform in a tenth of the engineer hours the original had taken. AI agents did much of the implementation. Engineers decided what to build, checked the work and chose whether to accept it.</p>
 
   <div class="hours">
-    <p>Outsourced team</p>
+    <p>Outsourced team<span class="sr-only">: 10 hours</span></p>
     <div class="bar" aria-hidden="true"></div>
-    <p>AI factory</p>
+    <p>AI factory<span class="sr-only">: 1 hour for every 10 above</span></p>
     <div class="bar bar--tenth" aria-hidden="true"></div>
     <p class="hours-note">Relative engineer hours on the 160 features that matched one-to-one.</p>
   </div>
@@ -86,7 +89,7 @@
 
   <h2>What we changed</h2>
   <p>I brought product and engineering in house: five engineers and a product manager. We built a software factory, a delivery process designed around AI agents.</p>
-  <ul class="cards">
+  <ul class="cards" role="list">
     <li><strong>People wrote the specification.</strong> Agents worked from a clear statement of what the feature had to do.</li>
     <li><strong>Agents did much of the implementation.</strong></li>
     <li><strong>Engineers kept the judgement.</strong> Architecture, verification and the decision to accept the work stayed with them.</li>
