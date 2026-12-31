@@ -59,7 +59,7 @@
     @media (max-width: 480px) { table { font-size: 15px; } th, td { padding-right: 8px; } tbody th { width: 38%; } }
     .cta { display: inline-block; margin-top: 28px; padding: 16px 28px; border-radius: 99px; background: #04302C; color: #E4F7EC; font-weight: 700; text-decoration: none; }
     footer a { display: inline-block; padding: 11px 0; }
-    footer p { margin: 0; padding-block: 28px; }
+    footer p { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding-block: 28px; }
 
     main > section { max-width: none; }
     main > section > h2, main > section > p { max-width: 720px; }
@@ -164,6 +164,10 @@
 <li><strong>Accessibility</strong><span>No specialist or everyday screen reader user has reviewed the site.</span></li>
 </ul>
 </section>
+<section id="accessibility"><h2>Accessibility</h2>
+<p>I want everyone to be able to use this site. I aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, but I haven’t had it formally audited.</p>
+<p>It has been tested by keyboard, at 400% zoom, with VoiceOver on an iPhone and in high-contrast mode on Windows 11. No specialist or everyday screen reader user has reviewed it yet.</p>
+<p>If something doesn’t work for you, email <a href="mailto:andy@herron-newell.me">andy@herron-newell.me</a> and I’ll fix it or send you the information another way.</p></section>
 <section>
 <h2>Release log</h2>
 <ul class="log" role="list">
@@ -183,14 +187,14 @@
 <li>This record</li>
 <li>Clearer wording, quick links to each service and easier motion controls</li>
 <li>Accessibility review and fixes, then VoiceOver and high-contrast tests</li>
-<li>Clearer account of who did what</li>
+<li>Clearer account of who did what, and an accessibility statement</li>
 </ul></li>
 </ul><p>The code and its full history are <a href="https://github.com/Andy-HN/my-personal-website">public on GitHub</a>.</p>
 </section>
 <p class="closing">This is how I run a team that uses AI agents: a clear brief, evidence at each step, and a person who is accountable for the decision to release.</p>
 <p><a class="cta" href="./#availability">Talk to me about your team</a></p>
 </main>
-<footer><p class="wrap"><a href="./">Back to herron-newell.me</a></p></footer>
+<footer><p class="wrap"><a href="./">Back to herron-newell.me</a> <a href="#accessibility">Accessibility</a></p></footer>
 <script src="stats.js"></script>
 </body>
 </html>
