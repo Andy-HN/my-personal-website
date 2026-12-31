@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A tenth of the hours | Andy Herron-Newell</title>
+  <meta name="description" content="How a team of six using AI agents rebuilt about 160 healthcare platform features in a tenth of the engineer hours, how we measured it and what it doesn’t prove.">
+  <meta name="theme-color" content="#04302C">
+  <link rel="canonical" href="https://herron-newell.me/ai-factory-case-study.html">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://herron-newell.me/ai-factory-case-study.html">
+  <meta property="og:title" content="A tenth of the hours">
+  <meta property="og:description" content="How a team of six using AI agents rebuilt about 160 healthcare platform features in a tenth of the engineer hours, how we measured it and what it doesn’t prove.">
+  <meta property="og:image" content="https://herron-newell.me/og-image.png?v=3">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    @font-face { font-family: 'Red Hat Display'; src: url(fonts/red-hat-display.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+    @font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #E4F7EC; color: #04302C; font: 400 18px/1.6 Figtree, system-ui, sans-serif; overflow-wrap: break-word; }
+    a { color: inherit; }
+    a:hover { opacity: 0.75; }
+    a:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+    .wrap { padding-inline: clamp(20px, 5vw, 96px); }
+    header, footer { background: #04302C; color: #E4F7EC; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; font-size: 17px; font-weight: 600; }
+    .top a { padding: 10px 0; }
+    .top a:first-child { font-size: 18px; font-weight: 700; text-decoration: none; }
+    h1, h2 { font-family: 'Red Hat Display', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; }
+    h1 { margin: 0; padding-block: clamp(28px, 4vw, 64px); font-size: clamp(46px, 8.3vw, 120px); }
+    .stripes { height: 55px; background: linear-gradient(#FF5A3C 0 9px, #04302C 9px 11px, #FFB100 11px 20px, #04302C 20px 22px, #FF93C9 22px 31px, #04302C 31px 33px, #3DB8FF 33px 42px, #04302C 42px 44px, #B99BFF 44px 53px, #04302C 53px); }
+    main { padding-block: 40px 72px; }
+    main > * { max-width: 720px; }
+    h2 { margin: 40px 0 10px; font-size: clamp(26px, 2.6vw, 34px); }
+    p { margin: 0 0 14px; }
+    ul { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .lead { font-size: clamp(21px, 2.1vw, 28px); line-height: 1.4; }
+    .hours { max-width: 900px; margin: 36px 0 12px; padding: clamp(24px, 4vw, 44px); border-radius: clamp(28px, 4vw, 48px); background: #04302C; color: #E4F7EC; }
+    .hours p { margin: 0 0 8px; font-weight: 700; }
+    .bar { height: clamp(26px, 4vw, 44px); margin-bottom: 24px; border-radius: 99px; background: #FF93C9; }
+    .bar--tenth { width: 10%; background: #FFB100; }
+    .hours .hours-note { margin: 0; font-size: 16px; font-weight: 400; }
+    .cards { display: grid; gap: 14px; max-width: 900px; padding: 0; list-style: none; }
+    .cards li { margin: 0; padding: 22px 26px; border-radius: 28px; }
+    .cards li:nth-child(1) { background: #FF93C9; }
+    .cards li:nth-child(2) { background: #FFB100; }
+    .cards li:nth-child(3) { background: #3DB8FF; }
+    table { width: 100%; margin: 20px 0; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
+    th, td { padding: 12px 12px 12px 0; border-bottom: 2px solid #04302C; text-align: left; vertical-align: top; }
+    tbody th { width: 44%; font-weight: 500; }
+    @media (max-width: 480px) { table { font-size: 15px; } th, td { padding-right: 8px; } tbody th { width: 38%; } }
+    .cta { display: inline-block; margin-top: 28px; padding: 16px 28px; border-radius: 99px; background: #04302C; color: #E4F7EC; font-weight: 700; text-decoration: none; }
+    footer p { margin: 0; padding-block: 28px; }
+  </style>
+<body>
+<header>
+  <nav class="top wrap" aria-label="Main">
+    <a href="./">Andy Herron&#8209;Newell</a>
+    <a href="./">Back to the site</a>
+  </nav>
+  <h1 class="wrap">A tenth of the hours</h1>
+  <div class="stripes" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <p class="lead">At Wanda Health, a team of six rebuilt about 160 features of an existing healthcare platform in a tenth of the engineer hours the original had taken. AI agents did much of the implementation. Engineers decided what to build, checked the work and chose whether to accept it.</p>
+
+  <div class="hours">
+    <p>Outsourced team</p>
+    <div class="bar" aria-hidden="true"></div>
+    <p>AI factory</p>
+    <div class="bar bar--tenth" aria-hidden="true"></div>
+    <p class="hours-note">Relative engineer hours on the 160 features that matched one-to-one.</p>
+  </div>
+
+  <h2>The starting point</h2>
+  <p>The original platform was built by an outsourced team over two years. The team peaked at 23 people. The code was well documented, and the team knew it well.</p>
+
+  <h2>What we changed</h2>
+  <p>I brought product and engineering in house: five engineers and a product manager. We built a software factory, a delivery process designed around AI agents.</p>
+  <ul class="cards">
+    <li><strong>People wrote the specification.</strong> Agents worked from a clear statement of what the feature had to do.</li>
+    <li><strong>Agents did much of the implementation.</strong></li>
+    <li><strong>Engineers kept the judgement.</strong> Architecture, verification and the decision to accept the work stayed with them.</li>
+  </ul>
+
+  <h2>How we measured it</h2>
+  <p>We compared logged engineer hours on both platforms.</p>
+  <p>About 160 features matched one-to-one. The tenfold figure holds on those alone. Another 40 were enhanced in the new platform, so they matched only in part.</p>
+  <table>
+    <thead><tr><td></td><th scope="col">Outsourced team</th><th scope="col">AI factory</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Team size</th><td>23 at its peak</td><td>6 when we compared</td></tr>
+      <tr><th scope="row">Specification, build, review and fixes</th><td>Counted</td><td>Counted</td></tr>
+      <tr><th scope="row">Management and handover</th><td>Counted</td><td>Counted</td></tr>
+      <tr><th scope="row">Testing</th><td>Done, but not counted</td><td>Counted</td></tr>
+      <tr><th scope="row">Test harnesses for performance and data integrity</th><td>Not counted</td><td>Counted</td></tr>
+    </tbody>
+  </table>
+  <p>The outsourced team tested its work, about 40% of it automated. We left those hours out and kept ours in. That makes the comparison conservative.</p>
+  <p>Our hours also include the time we spent keeping the factory’s harness and Claude skills up to date.</p>
+
+  <h2>Who checked it</h2>
+  <p>Claude ran the first check of the analysis. The company’s data scientists then reviewed the data and confirmed the figure. It has not been independently audited.</p>
+
+  <h2>What it doesn’t prove</h2>
+  <ul>
+    <li><strong>We were building known features a second time.</strong> The first platform had already settled what they should do. Some of the gain came from knowing exactly what to build.</li>
+    <li><strong>AI wasn’t the only change.</strong> The team, the codebase and the process all changed together. The legacy codebase was also larger.</li>
+    <li><strong>Hours are not cost.</strong> The outsourced team cost less per hour, so salary cost fell by less than hours did. The AI tools cost about $200 per person a month, which is small next to salaries.</li>
+  </ul>
+
+  <h2>What I took from it</h2>
+  <p>Agents perform best when the specification is clear. The work moves from writing code to deciding what is needed and proving that it was delivered. In a regulated business, that proof was always the hard part.</p>
+
+  <h2>What I would do differently</h2>
+  <p><strong>Staff the factory itself.</strong> Claude changed at an ever faster pace, so keeping our harness and Claude skills up to date took more time than I expected. Today I would plan for something close to a dedicated team to keep the factory at peak efficiency.</p>
+  <p><strong>Invest more in training.</strong> It pays back again and again. I would build that training in Claude itself.</p>
+
+  <p><a class="cta" href="./#availability">Talk to me about your team</a></p>
+</main>
+
+<footer>
+  <p class="wrap"><a href="./">Back to herron-newell.me</a></p>
+</footer>
+<script src="stats.js"></script>
+</body>
+</html>
